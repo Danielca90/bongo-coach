@@ -139,7 +139,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 .tl canvas{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-.steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(38px,1fr);gap:4px;overflow-x:auto;padding-bottom:4px;background:linear-gradient(var(--muted),var(--muted)) 0 46px/100% 1px no-repeat}
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(38px,1fr);gap:4px;overflow-x:auto;padding-bottom:4px;background:linear-gradient(var(--muted),var(--muted)) 0 46px/100% 1px no-repeat,linear-gradient(color-mix(in srgb,var(--good) 14%,transparent),color-mix(in srgb,var(--good) 14%,transparent)) 0 24px/100% 45px no-repeat}
 .st{display:grid;grid-template-rows:46px 46px auto auto auto;justify-items:center;font-size:12px;color:var(--muted)}
 .st .up,.st .dn{width:64%;position:relative}
 .st .up em,.st .dn em{position:absolute;left:0;right:0;border-radius:3px}
@@ -1991,7 +1991,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
         <div class="legend"><span><i style="background:var(--good)"></i>tight ≤25 ms</span><span><i style="background:var(--ok)"></i>ok ≤50 ms</span><span><i style="background:var(--bad)"></i>off &gt;50 ms or wrong tone</span><span><i style="background:transparent;border:2px solid var(--muted)"></i>target</span><span><i style="background:var(--muted)"></i>extra hit</span></div>
         <div class="tl" id="tlWrap" style="position:relative"><canvas id="tl"></canvas><div id="tlHead" style="position:absolute;top:0;bottom:0;width:2px;background:var(--ink);display:none"></div></div>
         <p class="hint" id="tlHint">Tap a hit to fix its tone. The app learns from each correction.</p></div>
-      <div><h2>Early or late, note by note</h2><p class="hint">Average offset in ms for each note of the pattern. Red bars rise when you're late, blue bars drop when you're early. Faded columns are notes you often missed.</p><div class="steps">${stepsHTML(res, R)}</div></div>
+      <div><h2>Early or late, note by note</h2><p class="hint">Average offset in ms for each note of the pattern. Red bars rise when you're late, blue bars drop when you're early; the green band is ±25 ms, which counts as tight. Faded columns are notes you often missed.</p><div class="steps">${stepsHTML(res, R)}</div></div>
       <div class="acts">
         <button class="go small" id="rAgain">Try again</button>
         ${L.audio ? `<button class="sec playbtn" id="rPlay" data-l="▶ Play take">▶ Play take</button>` : ''}
@@ -2233,7 +2233,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
         <div class="stat"><b>${(60 / c.tatum || 0).toFixed(0)}</b><small>notes per minute on the grid you used${c.strays ? ` · ${c.strays} stray hit${c.strays > 1 ? 's' : ''} off the grid` : ''}</small></div>
       </div>
       <h2>Tones</h2>
-      <div class="stats">${ts.map(s => `<div class="stat"><b class="t-${s.t}">${s.n}</b><small>${E.TONE_NAMES[s.t]}${s.n ? ` · ${Math.round(s.meanDb)} dB avg, ±${s.sdDb.toFixed(1)} dB · ${Math.round(s.consistency * 100)}% consistent · cavity ≈${s.cavityHz} Hz` : ''}</small></div>`).join('')}</div>
+      <div class="stats">${ts.map(s => `<div class="stat"><b class="t-${s.t}">${s.n}</b><small>${E.TONE_NAMES[s.t]}${s.n ? ` · ${Math.round(s.meanDb)} dB avg, ±${s.sdDb.toFixed(1)} dB · ${Math.round(s.consistency * 100)}% consistent${s.t !== 'S' ? ` · cavity ≈${s.cavityHz} Hz` : ''}` : ''}</small></div>`).join('')}</div>
       <ul class="tipl">${freeTips(c, ts).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <div class="acts"><button class="go small" id="fSave">Save as a target rhythm</button><button class="sec" id="fCopy">Copy summary</button></div>`;
     el.hidden = false;
