@@ -18,8 +18,8 @@ A rhythm practice coach for a two-cavity bongo cajón. It's one HTML file, with 
 ## Use it on an iPhone
 1. Open the link in **Safari**, then tap Share → **Add to Home Screen**.
 2. Allow the microphone when asked. Prop the phone 0.5–1 m from the drum.
-3. Go to **Setup → Teach my tones**: play about 6 of each tone.
-4. Then **Setup → Latency** (with headphones off, the speaker-loopback test), or tap along.
+3. Go to **Setup → 1 · Teach it your tones**: hit each sound 6 times when asked.
+4. Then **Setup → 2 · Measure latency**: *Measure (speaker)* with headphones off, or *Tap along*.
 5. Go to Practice, pick a rhythm and play.
 
 Headphones with a cable give the cleanest click timing. Bluetooth headphones add a delay that the latency step corrects.
