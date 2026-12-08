@@ -32,4 +32,4 @@ This repository was created **private**, and Pages on a private repository needs
 
 The app is at the link above about a minute later.
 
-Source, tests and the design journal live in the `away-sesion/bongo-coach/` folder of the Chalete- repository, on branch `claude/bongo-rhythm-comparison-0w8im6`. This `index.html` is the build output (`node build.mjs`).
+The source, tests and design journal are kept separately; this `index.html` is the single-file build.
