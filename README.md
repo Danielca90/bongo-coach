@@ -11,6 +11,7 @@ A rhythm practice coach for a two-cavity bongo cajón. It's one HTML file, with 
   - tone accuracy;
   - steadiness and tempo drift;
   - plus coaching tips.
+- **Hit map:** the drum is drawn from above, with a coloured zone for each sound: blue **L** = flat palm in the middle of the big side, orange **H** = flat palm in the middle of the small side, violet **S** = loose fingers on the front edge, grey **x** = light touch anywhere. During practice a ring shows where the next note goes, and every hit leaves a hand mark in its zone, outlined green when it was right and red when it was the wrong sound or off time. The **⇄ Swap sides** button matches the drawing to your box.
 - **Free play:** just play. It shows your tempo (BPM), how steady you are, your timing spread and how many tones of each kind, live.
 - **Rhythms:** edit or create patterns, hear them, import them as text, or turn a recording into a rhythm.
 - **Setup:** teach it your drum's three tones (recommended), measure your phone's audio latency, and adjust sensitivity.

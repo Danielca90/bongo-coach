@@ -80,6 +80,7 @@ background-image:radial-gradient(120% 90% at 70% 20%,#3a291b 0,transparent 60%)}
 .cell{height:38px;border-radius:6px;background:#3a2b1e;display:flex;align-items:center;justify-content:center;font:700 16px/1 var(--cond);color:#1c140d;position:relative;border:0;padding:0}
 .cell.beat{box-shadow:inset 3px 0 0 #6a5139}
 .cell.t-L{background:var(--Lh)}.cell.t-H{background:var(--Hh)}.cell.t-S{background:var(--Sh)}.cell.t-x{background:#cdbba5}
+.cell.t-L,.cell.t-H,.cell.t-S,.cell.t-x{color:#1c140d}
 .cell.now{outline:3px solid #fff;outline-offset:-1px;z-index:1}
 .cell.hitok{animation:hitok .35s}.cell.hitbad{animation:hitbad .35s}
 @keyframes hitok{0%{transform:scale(1.25);filter:brightness(1.5)}}
@@ -224,7 +225,34 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 /* drum svg internals */
 .pad{transition:fill .25s}
 .flash{opacity:0}
-.drum .lab{font:700 15px var(--cond);fill:#5b3d1f;letter-spacing:.04em}
+/* hit map */
+.drum .lab{font:700 11.5px var(--cond);fill:#6b4723;letter-spacing:.03em}
+.drum .lab.edge{fill:#5d2a87}
+.drum .sit{font:600 12px var(--body);fill:#cdbba5}
+.card .drum .sit{fill:var(--muted)}
+.drum .badge text{font-family:var(--cond);font-weight:700;fill:#fff}
+.drum .cnt{font:700 14px var(--cond);fill:#3a2814}
+.drum .cue{fill:none;stroke-width:4;opacity:0;transition:opacity .1s linear;pointer-events:none}
+.drum .cue-L{stroke:#1d5fa0}.drum .cue-H{stroke:#c4420c}.drum .cue-S{stroke:#7d2fb6}.drum .cue-x{stroke:#4a423a;stroke-dasharray:6 5}
+.drum .cue.warn{stroke:#d22323;stroke-dasharray:none}
+.drum .mk{transform-box:fill-box;transform-origin:center;animation:mk 4.5s ease-out forwards}
+@keyframes mk{0%{opacity:0;transform:scale(1.5)}6%{opacity:1;transform:scale(1)}65%{opacity:.95}100%{opacity:0}}
+@keyframes mkr{0%,65%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.drum .mk{animation-name:mkr}.drum .cue{transition:none}}
+.drum.mini{max-width:380px;margin:2px auto 12px}
+.keymap{max-width:520px;width:100%;justify-self:center;font-size:14px;line-height:1.35;color:#eadfce}
+.keymap ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.keymap li{display:flex;gap:8px;align-items:flex-start}
+.keymap li b{color:#fff}
+.keymap i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--cond);font-style:normal;color:#fff;box-shadow:0 0 0 1.5px #fff}
+.keymap .kL{background:#1d5fa0}.keymap .kH{background:#c4420c}.keymap .kS{background:#7d2fb6}.keymap .kx{background:#6e645a}
+.km-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:10px;font-size:13px;color:#cdbba5}
+.km-foot span{flex:1 1 220px}
+.swap{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #5a4430;background:#2a1e14;color:#f3e7d6;font:600 14px var(--body);white-space:nowrap}
+.swap:focus-visible{outline:2px solid var(--ply);outline-offset:2px}
+.km-how{margin-top:6px;font-size:13px;color:#cdbba5}
+.km-how summary{cursor:pointer;color:var(--ply);min-height:32px;display:flex;align-items:center}
+.km-how p{margin:4px 0 0}
 @media(max-width:600px){h1{font-size:30px}.score{grid-template-columns:1fr;justify-items:start}.part{grid-template-columns:80px minmax(0,1fr) 40px}.slider{grid-template-columns:84px minmax(0,1fr) 60px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -248,11 +276,21 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
           <div class="grid" id="pGrid" aria-label="Target pattern"></div>
         </div>
         <div class="drumwrap">
-          <svg class="drum" id="drumP" viewBox="0 0 360 210" role="img" aria-label="Bongo cajón: lights up with each hit"></svg>
+          <svg class="drum" id="drumP" viewBox="0 0 360 238" role="img" aria-label="Hit map: the bongo cajón seen from above, with a zone for each sound"></svg>
           <div class="live">
             <div class="big"><span id="pLiveOff">—</span><small id="pLiveOffL">last hit</small></div>
             <div class="big"><span id="pLiveHits">0</span><small>hits</small></div>
             <div class="big"><span id="pLiveBeat">·</span><small id="pLiveBeatL">beat</small></div>
+          </div>
+          <div class="keymap">
+            <ul>
+              <li><i class="kL">L</i><span><b>Low</b> · flat palm, middle of the big side</span></li>
+              <li><i class="kH">H</i><span><b>High</b> · flat palm, middle of the small side</span></li>
+              <li><i class="kS">S</i><span><b>Slap</b> · loose fingers snap on the front edge</span></li>
+              <li><i class="kx">x</i><span><b>Soft</b> · light fingertip touch, anywhere</span></li>
+            </ul>
+            <div class="km-foot"><span>Your box from above. The ring shows where the next note goes; each hit leaves a hand mark (green outline = right, red = wrong sound or off time).</span><button class="swap" data-swap aria-label="Swap the big and small sides">⇄ Swap sides</button></div>
+            <details class="km-how"><summary>How does it know where I hit?</summary><p>The phone can't see your hands. It hears which sound you made and puts a hand mark in the zone that makes that sound. Inside a zone, a brighter-than-usual hit is drawn nearer the edge, because the middle of a face gives the deepest sound. A slap goes on the side whose cavity it rings most. Those two are estimates, so read them as hints, not a camera. Teaching it your tones in Setup makes all of this more accurate.</p></details>
           </div>
         </div>
       </div>
@@ -283,7 +321,19 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   <section class="view" id="v-free" data-view="free" hidden>
     <div class="hero">
       <div class="hero-in free">
-        <svg class="drum" id="drumF" viewBox="0 0 360 210" role="img" aria-label="Bongo cajón: lights up with each hit"></svg>
+        <div class="drumwrap">
+          <svg class="drum" id="drumF" viewBox="0 0 360 238" role="img" aria-label="Hit map: the bongo cajón seen from above, with a zone for each sound"></svg>
+          <div class="keymap">
+            <ul>
+              <li><i class="kL">L</i><span><b>Low</b> · flat palm, middle of the big side</span></li>
+              <li><i class="kH">H</i><span><b>High</b> · flat palm, middle of the small side</span></li>
+              <li><i class="kS">S</i><span><b>Slap</b> · loose fingers snap on the front edge</span></li>
+              <li><i class="kx">x</i><span><b>Soft</b> · light fingertip touch, anywhere</span></li>
+            </ul>
+            <div class="km-foot"><span>Your box from above. Each hit leaves a hand mark in its zone, and the numbers count your hits per sound.</span><button class="swap" data-swap aria-label="Swap the big and small sides">⇄ Swap sides</button></div>
+            <details class="km-how"><summary>How does it know where I hit?</summary><p>The phone can't see your hands. It hears which sound you made and puts a hand mark in the zone that makes that sound. Inside a zone, a brighter-than-usual hit is drawn nearer the edge, because the middle of a face gives the deepest sound. A slap goes on the side whose cavity it rings most. Those two are estimates, so read them as hints, not a camera. Teaching it your tones in Setup makes all of this more accurate.</p></details>
+          </div>
+        </div>
         <div class="cad">
           <div class="cad-bpm"><span id="fBpm">—</span><small>BPM cadence</small></div>
           <div class="cad-row">
@@ -351,7 +401,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
       <h1>Setup</h1>
       <div class="card">
         <h2>1 · Teach it your tones</h2>
-        <p class="hint">Hit each sound 6 times when asked. The app learns how <em>your</em> box sounds. Until then it guesses tones by brightness.</p>
+        <p class="hint">Tap a sound below, then hit it 6 times in the zone the picture circles. The app learns how <em>your</em> box sounds. Until then it guesses tones by brightness.</p>
+        <svg class="drum mini" id="drumC" viewBox="0 0 360 238" role="img" aria-label="Where to hit: the zone for the sound being taught is circled"></svg>
         <div class="calib" id="calib"></div>
         <div class="row"><span class="pill" id="calState">Auto (not calibrated)</span><button class="sec" id="calTest">Test tones</button><button class="sec danger" id="calReset">Reset</button></div>
         <p class="hint" id="calMsg"></p>
@@ -1559,7 +1610,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     get(k, d) { try { const v = localStorage.getItem('bc1.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('bc1.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
   };
-  const DEF = { sensitivity: 0.7, latencyMs: null, metro: 'countin', countIn: 1, bars: 4, volume: 0.7, rid: 'rock', bpm: {} };
+  const DEF = { sensitivity: 0.7, latencyMs: null, metro: 'countin', countIn: 1, bars: 4, volume: 0.7, rid: 'rock', bpm: {}, lowSide: 'left' };
   const S = {
     set: Object.assign({}, DEF, store.get('settings', {})),
     custom: store.get('rhythms', []).filter(r => r && r.id && r.pattern),
@@ -1608,45 +1659,171 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   const probe = document.createElement('i'); probe.style.display = 'none'; document.body.appendChild(probe);
   function cssColor(v) { probe.style.color = v; return getComputedStyle(probe).color; }
 
-  /* ---------- drum picture ---------- */
-  function drumSVG() {
-    let ply = '';
-    const cols = ['#f3d9ad', '#c99556', '#ecc995', '#b98249', '#f0d3a2', '#c38d50', '#e9c48e'];
-    for (let i = 0; i < 7; i++) ply += `<rect x="14" y="${176 + i * 3}" width="332" height="3" fill="${cols[i]}"/>`;
-    return `<defs>
-      <radialGradient id="gL"><stop offset="0" stop-color="#6aaef0" stop-opacity=".95"/><stop offset="1" stop-color="#6aaef0" stop-opacity="0"/></radialGradient>
-      <radialGradient id="gH"><stop offset="0" stop-color="#ff9255" stop-opacity=".95"/><stop offset="1" stop-color="#ff9255" stop-opacity="0"/></radialGradient>
-      <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf98"/><stop offset="1" stop-color="#dcae6e"/></linearGradient>
-      <linearGradient id="gPad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7a463"/><stop offset="1" stop-color="#c38f4f"/></linearGradient>
-    </defs>
-    <ellipse cx="180" cy="203" rx="170" ry="7" fill="#000" opacity=".35"/>
-    <rect x="14" y="22" width="332" height="176" rx="12" fill="#b98249"/>
-    ${ply}
-    <rect x="14" y="22" width="332" height="154" rx="12" fill="url(#gTop)"/>
-    <rect x="14.5" y="22.5" width="331" height="4" rx="2" fill="#fbe7c4" opacity=".7"/>
-    <rect class="pad" id="padL" x="30" y="36" width="178" height="126" rx="9" fill="url(#gPad)"/>
-    <rect class="pad" id="padH" x="220" y="36" width="110" height="126" rx="9" fill="url(#gPad)"/>
-    <path d="M30 46q90-8 178 0M30 90q90 6 178 0M30 132q90-7 178 0M220 58q55-5 110 0M220 112q55 6 110 0" stroke="#b98249" stroke-width="1.2" fill="none" opacity=".45"/>
-    <g fill="#8b6235">${[[22, 30], [338, 30], [22, 168], [338, 168], [214, 30], [214, 168]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>
-    <ellipse cx="180" cy="187" rx="24" ry="6" fill="#1c140d"/>
-    <text class="lab" x="119" y="104" text-anchor="middle">LOW</text>
-    <text class="lab" x="275" y="104" text-anchor="middle">HIGH</text>
-    <circle class="flash fl-L" cx="119" cy="99" r="70" fill="url(#gL)"/>
-    <circle class="flash fl-L ring" cx="119" cy="99" r="40" fill="none" stroke="#6aaef0" stroke-width="4"/>
-    <circle class="flash fl-H" cx="275" cy="99" r="52" fill="url(#gH)"/>
-    <circle class="flash fl-H ring" cx="275" cy="99" r="30" fill="none" stroke="#ff9255" stroke-width="4"/>
-    <rect class="flash fl-S" x="24" y="30" width="312" height="138" rx="12" fill="none" stroke="#c99bff" stroke-width="7"/>
-    <path class="flash fl-S" d="M180 18l6 14 14-6-8 13 14 6-15 3 4 15-12-10-9 12-2-15-15 2 11-10-11-11 15 1z" fill="#c99bff"/>`;
+  /* ---------- drum hit map ---------- */
+  // The box seen from above, player at the bottom. Every sound has a zone:
+  // L = palm in the middle of the big (low) side, H = palm in the middle of the
+  // small (high) side, S = loose fingers on the front edge, x = light touch.
+  // The phone can't see hands: a mark goes in the zone of the sound it heard;
+  // inside a palm zone, brighter-than-usual hits sit nearer the edge (the centre
+  // of a face gives the deepest sound), and an edge hit goes on the side whose
+  // cavity resonance it rings most. Both are estimates, and say so.
+  const INK = { L: '#1d5fa0', H: '#c4420c', S: '#7d2fb6', x: '#6e645a' };
+  const VERDICT = { good: '#157a3c', ok: '#a95a06', bad: '#b42020' };
+  const DRUM = {};
+  function drumGeom() {
+    const lowLeft = S.set.lowSide !== 'right', gap = 14, y = 26, h = 158, wL = 182, wH = 118;
+    const L = { x: lowLeft ? 24 : 24 + wH + gap, w: wL }, H = { x: lowLeft ? 24 + wL + gap : 24, w: wH };
+    L.cx = L.x + wL / 2; H.cx = H.x + wH / 2; L.cy = H.cy = y + 70; L.r = 46; H.r = 34;
+    return { L, H, y, h, ey: y + h - 34, eh: 34 };
   }
-  $$('.drum').forEach(s => { s.innerHTML = drumSVG(); });
-  function flashDrum(svg, tone, strength = 1) {
-    if (!svg || !tone) return;
-    for (const el of svg.querySelectorAll('.fl-' + (tone === 'x' ? 'H' : tone))) {
+  function drumSVG(svg) {
+    const id = svg.id, g = drumGeom(), { L, H } = g;
+    let ply = '';
+    const cols = ['#f3d9ad', '#c99556', '#ecc995', '#b98249', '#f0d3a2'];
+    for (let i = 0; i < 5; i++) ply += `<rect x="10" y="${200 + i * 2.4}" width="340" height="2.4" fill="${cols[i]}"/>`;
+    const pad = p => `<rect x="${p.x}" y="${g.y}" width="${p.w}" height="${g.h}" rx="9"/>`;
+    const badge = (x, y, t, r) => `<g class="badge"><circle cx="${x}" cy="${y}" r="${r}" fill="${INK[t]}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + r * 0.42}" text-anchor="middle" style="font-size:${r * 1.25}px">${t}</text></g>`;
+    const zone = (p, t) => `<circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${INK[t]}" fill-opacity=".14" stroke="${INK[t]}" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    const ey = g.ey + g.eh / 2;
+    return `<defs>
+      <clipPath id="${id}-pads">${pad(L)}${pad(H)}</clipPath>
+      <radialGradient id="${id}-gL"><stop offset="0" stop-color="#6aaef0" stop-opacity=".9"/><stop offset="1" stop-color="#6aaef0" stop-opacity="0"/></radialGradient>
+      <radialGradient id="${id}-gH"><stop offset="0" stop-color="#ff9255" stop-opacity=".9"/><stop offset="1" stop-color="#ff9255" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${id}-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf98"/><stop offset="1" stop-color="#dcae6e"/></linearGradient>
+      <linearGradient id="${id}-pad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2b676"/><stop offset="1" stop-color="#cf9b5c"/></linearGradient>
+    </defs>
+    <ellipse cx="180" cy="214" rx="170" ry="6" fill="#000" opacity=".35"/>
+    <rect x="10" y="12" width="340" height="200" rx="14" fill="#b98249"/>${ply}
+    <rect x="10" y="12" width="340" height="188" rx="14" fill="url(#${id}-top)"/>
+    <rect x="10.5" y="12.5" width="339" height="4" rx="2" fill="#fbe7c4" opacity=".7"/>
+    <g fill="url(#${id}-pad)" stroke="#a87440" stroke-opacity=".5">${pad(L)}${pad(H)}</g>
+    <g clip-path="url(#${id}-pads)"><rect x="10" y="${g.ey}" width="340" height="${g.eh}" fill="#7d2fb6" opacity=".16"/><path d="M10 ${g.ey}H350" stroke="#7d2fb6" stroke-width="1.5" stroke-dasharray="5 4" opacity=".7"/></g>
+    ${zone(L, 'L')}${zone(H, 'H')}
+    <text class="lab" x="${L.cx}" y="${g.y + 16}" text-anchor="middle">LOW · BIG SIDE</text>
+    <text class="lab" x="${H.cx}" y="${g.y + 16}" text-anchor="middle">HIGH · SMALL SIDE</text>
+    <text class="lab edge" x="180" y="196" text-anchor="middle">▼ FRONT EDGE · SLAP ZONE ▼</text>
+    <text class="sit" x="180" y="232" text-anchor="middle">▲ you sit here</text>
+    <circle class="flash fl-L" cx="${L.cx}" cy="${L.cy}" r="${L.r + 18}" fill="url(#${id}-gL)"/>
+    <circle class="flash fl-H" cx="${H.cx}" cy="${H.cy}" r="${H.r + 16}" fill="url(#${id}-gH)"/>
+    <g class="flash fl-S" clip-path="url(#${id}-pads)"><rect x="10" y="${g.ey}" width="340" height="${g.eh}" fill="#c99bff" opacity=".9"/></g>
+    <g class="marks"></g>
+    <circle class="cue cue-L" cx="${L.cx}" cy="${L.cy}" r="${L.r + 4}"/>
+    <circle class="cue cue-H" cx="${H.cx}" cy="${H.cy}" r="${H.r + 4}"/>
+    <g class="cue cue-S">${[L, H].map(p => `<rect x="${p.x + 3}" y="${g.ey + 2}" width="${p.w - 6}" height="${g.eh - 5}" rx="7"/>`).join('')}</g>
+    <g class="cue cue-x">${[L, H].map(p => `<circle cx="${p.cx}" cy="${p.cy}" r="${p.r + 4}"/>`).join('')}</g>
+    ${badge(L.cx - 0.71 * L.r, L.cy - 0.71 * L.r, 'L', 13)}${badge(H.cx - 0.71 * H.r, H.cy - 0.71 * H.r, 'H', 13)}${badge(L.x + 18, ey, 'S', 10)}${badge(H.x + 18, ey, 'S', 10)}
+    <text class="cnt" data-c="L" x="${L.cx + 0.71 * L.r + 9}" y="${L.cy - 0.71 * L.r}"></text>
+    <text class="cnt" data-c="H" x="${H.cx + 0.71 * H.r + 9}" y="${H.cy - 0.71 * H.r}"></text>
+    <text class="cnt" data-c="S" x="${L.x + L.w - 10}" y="${ey + 5}" text-anchor="end"></text>`;
+  }
+  function renderDrums() { $$('.drum').forEach(s => { s.innerHTML = drumSVG(s); delete DRUM[s.id]; }); }
+  function drumState(svg) { return DRUM[svg.id] || (DRUM[svg.id] = { n: {}, b: {}, p: {}, cue: '' }); }
+  function resetDrum(svg) {
+    if (!svg) return;
+    delete DRUM[svg.id];
+    const m = svg.querySelector('.marks'); if (m) m.innerHTML = '';
+    svg.querySelectorAll('.cnt').forEach(t => { t.textContent = ''; });
+    cueDrum(svg, null);
+  }
+  function flashZone(svg, tone, strength) {
+    for (const el of svg.querySelectorAll('.fl-' + tone)) {
       el.style.transformBox = 'fill-box'; el.style.transformOrigin = 'center';
-      if (el.animate) el.animate([{ opacity: clamp(strength, 0.35, 1), transform: 'scale(.92)' }, { opacity: 0, transform: el.classList.contains('ring') ? 'scale(1.7)' : 'scale(1.12)' }], { duration: 420, easing: 'ease-out' });
+      if (el.animate) el.animate([{ opacity: clamp(strength, 0.35, 1), transform: 'scale(.92)' }, { opacity: 0, transform: 'scale(1.1)' }], { duration: 420, easing: 'ease-out' });
     }
   }
+  // next-note ring: tone null hides it; k = how close the note is (0.25–1)
+  function cueDrum(svg, tone, k = 1) {
+    if (!svg) return;
+    const st = drumState(svg), key = tone ? tone + Math.round(k * 20) : '';
+    if (st.cue === key) return; st.cue = key;
+    for (const t of ['L', 'H', 'S', 'x']) {
+      const el = svg.querySelector('.cue-' + t); if (!el) continue;
+      el.style.opacity = t === tone ? '1' : '0';
+      if (t === tone) el.style.strokeWidth = (2.5 + 4.5 * k).toFixed(1);
+    }
+  }
+  // brief red ring on the zone you should have hit
+  function warnZone(svg, tone) {
+    const src = svg && svg.querySelector('.cue-' + tone); if (!src || !src.animate) return;
+    const el = src.cloneNode(true); el.classList.add('warn'); el.style.opacity = ''; svg.appendChild(el);
+    el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: 'ease-in' }).onfinish = () => el.remove();
+  }
+  function zOf(b, v) {
+    if (!b || b[2] < 4 || v == null) return 0;
+    const m = b[0] / b[2], sd = Math.sqrt(Math.max(b[1] / b[2] - m * m, 0));
+    return clamp((v - m) / Math.max(sd, 0.05), -1.5, 2);
+  }
+  // which side an edge hit was on: nearest cavity resonance (index 5 = cavity peak)
+  function sideOf(st, v) {
+    const mean = t => {
+      const p = st.p[t]; if (p && p[1] >= 2) return p[0] / p[1];
+      const ex = S.tones.examples && S.tones.examples[t]; return ex && ex.length ? ex.reduce((s, e) => s + e[5], 0) / ex.length : null;
+    };
+    const mL = mean('L'), mH = mean('H');
+    if (v && mL != null && mH != null) return Math.abs(v[5] - mL) <= Math.abs(v[5] - mH) ? 'L' : 'H';
+    return st.last || 'H';
+  }
+  function markSVG(t, th) {
+    if (t === 'S') return [[-7.5, 1], [-2.5, -1.8], [2.5, -1.8], [7.5, 1]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.4" ry="3.3"/>`).join('');
+    if (t === 'x') return '<ellipse cx="0" cy="0" rx="2.8" ry="3.6"/>';
+    const tx = th > 0 ? 6.5 : -10.1, rot = th > 0 ? -38 : 38;
+    return `<ellipse cx="0" cy="3" rx="8" ry="9"/><rect x="-8" y="-13" width="3.4" height="11" rx="1.7"/><rect x="-3.8" y="-15.5" width="3.4" height="12" rx="1.7"/><rect x="0.4" y="-15" width="3.4" height="12" rx="1.7"/><rect x="4.6" y="-12" width="3.4" height="10" rx="1.7"/><rect x="${tx}" y="-1" width="3.6" height="9" rx="1.8" transform="rotate(${rot} ${tx + 1.8} 3)"/>`;
+  }
+  // put a hand mark where this sound is played; verdict colours its outline
+  function hitDrum(svg, ev, verdict) {
+    if (!svg || !ev || !ev.tone || !svg.querySelector('.marks')) return;
+    const t = ev.tone, st = drumState(svg), g = drumGeom(), v = ev.vec, rnd = Math.random;
+    if (t === 'L' || t === 'H' || t === 'S') flashZone(svg, t, strengthOf(ev));
+    st.n[t] = (st.n[t] || 0) + 1;
+    const ct = svg.querySelector(`.cnt[data-c="${t}"]`); if (ct) ct.textContent = st.n[t] + '×';
+    if (v) {
+      const b = st.b[t] || (st.b[t] = [0, 0, 0]); b[0] += v[0]; b[1] += v[0] * v[0]; b[2]++;
+      if (t === 'L' || t === 'H') { const p = st.p[t] || (st.p[t] = [0, 0]); p[0] += v[5]; p[1]++; }
+    }
+    let x, y, side;
+    if (t === 'L' || t === 'H') {
+      const Z = g[t], z = zOf(st.b[t], v && v[0]);
+      const d = clamp(0.3 + 0.36 * z + 0.16 * (rnd() - 0.5), 0, 1.1) * Z.r, a = Math.PI * (0.5 + (rnd() - 0.5) * 0.9);
+      x = Z.cx + d * Math.cos(a); y = Z.cy + d * Math.sin(a); side = t; st.last = t;
+    } else {
+      side = sideOf(st, v); const Z = g[side];
+      if (t === 'S') { x = Z.x + 44 + rnd() * (Z.w - 70); y = g.ey + g.eh / 2 + (rnd() - 0.5) * 8; }
+      else { const a = rnd() * 2 * Math.PI; x = Z.cx + 0.62 * Z.r * Math.cos(a); y = Z.cy + 0.62 * Z.r * Math.sin(a); }
+    }
+    const th = g[side].cx < 180 ? 1 : -1;
+    const m = svg.querySelector('.marks');
+    m.insertAdjacentHTML('beforeend', `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((rnd() - 0.5) * 24 - th * 8).toFixed(0)})"><g class="mk" fill="${INK[t]}" stroke="${verdict ? VERDICT[verdict] : '#fff'}" stroke-width="${verdict ? 2 : 1.4}" paint-order="stroke">${markSVG(t, th)}</g></g>`);
+    while (m.childNodes.length > 28) m.firstChild.remove();
+  }
   const strengthOf = h => clamp(((h.levelDb == null ? -20 : h.levelDb) + 50) / 40, 0.3, 1);
+  // upcoming note of a looping pattern at beat position b (b < 0: count-in)
+  function nextNote(R, b) {
+    const ev = R.events; if (!ev.length) return null;
+    if (b < 0) return { e: ev[0], d: ev[0].beat - b };
+    const lp = b % R.loopBeats;
+    for (const e of ev) if (e.beat > lp - 0.06) return { e, d: Math.max(0, e.beat - lp) };
+    return { e: ev[0], d: ev[0].beat + R.loopBeats - lp };
+  }
+  const cueK = sec => clamp(1 - sec / 1.1, 0.3, 1);
+  // replay a list of {t, tone} on a drum in time with audio started at t0
+  let DANIM = 0;
+  function animateDrum(svg, list, t0, R, P) {
+    const id = ++DANIM; resetDrum(svg); let i = 0; list = list.slice().sort((a, b) => a.t - b.t);
+    const step = () => {
+      if (id !== DANIM || !PLAY || !AU.ctx) { cueDrum(svg, null); return; }
+      const now = AU.ctx.currentTime - t0;
+      while (i < list.length && list[i].t <= now) hitDrum(svg, list[i++]);
+      const nx = list[i]; cueDrum(svg, nx ? nx.tone : null, nx ? cueK(nx.t - now) : 1);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  renderDrums();
+  document.addEventListener('click', e => {
+    if (!e.target.closest('[data-swap]')) return;
+    S.set.lowSide = S.set.lowSide === 'right' ? 'left' : 'right'; saveSet(); renderDrums();
+    toast(`Big (low) side is now on your ${S.set.lowSide === 'right' ? 'right' : 'left'}`);
+  });
 
   /* ---------- pattern grids ---------- */
   function gridHTML(R, mode) {
@@ -1872,6 +2049,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     status(metro === 'off' ? 'Play when ready · stops after 4 s of silence' : 'Count-in…', true);
     wake(true);
     AU.onHit = practiceHit;
+    DANIM++; resetDrum($('#drumP')); SES.seq = 0;
+    if (metro === 'off') cueDrum($('#drumP'), R.events[0] && R.events[0].tone);
     const tick = () => {
       if (!SES || SES.kind !== 'practice') return;
       const now = ctx.currentTime;
@@ -1896,6 +2075,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
           if (cell !== SES.cell) { const g = $('#pGrid'); const old = g.querySelector('.now'); if (old) old.classList.remove('now'); const c = g.querySelector(`[data-i="${cell}"]`); if (c) c.classList.add('now'); SES.cell = cell; }
           if (!SES.started) { SES.started = true; status('Play!', true); }
         }
+        const nx = now < SES.tEnd - 0.05 ? nextNote(R, b) : null;
+        cueDrum($('#drumP'), nx && nx.e.tone, nx ? cueK(nx.d * P) : 1);
         if (now > SES.tEnd + 0.3) { finishPractice(); return; }
       } else if (SES.hits.length >= 4 && now - SES.lastHitAt > 4) { finishPractice(); return; }
       RAF = requestAnimationFrame(tick);
@@ -1913,9 +2094,16 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     ev.raw = ev.t; ev.t = t;
     s.hits.push(ev); s.lastHitAt = AU.ctx.currentTime;
     if (S.tones.calibrated) labelHits([ev]); else labelHits(s.hits);
-    flashDrum($('#drumP'), ev.tone, strengthOf(ev));
     $('#pLiveHits').textContent = String(s.hits.length);
-    if (s.metro === 'off') { $('#pLiveOff').textContent = ev.tone; $('#pLiveOffL').textContent = E.TONE_NAMES[ev.tone].toLowerCase(); return; }
+    const drum = $('#drumP');
+    if (s.metro === 'off') {
+      // free tempo: follow the pattern one note per hit
+      const evs = R.events, want = evs.length ? evs[s.seq % evs.length].tone : null;
+      const ok = !want || want === 'x' || want === ev.tone;
+      hitDrum(drum, ev, ok ? 'good' : 'bad'); if (!ok) warnZone(drum, want);
+      s.seq++; cueDrum(drum, evs.length ? evs[s.seq % evs.length].tone : null);
+      $('#pLiveOff').textContent = ev.tone; $('#pLiveOffL').textContent = E.TONE_NAMES[ev.tone].toLowerCase(); return;
+    }
     // nearest target note for live feedback
     const b = (t - s.t0) / P, lp = ((b % R.loopBeats) + R.loopBeats) % R.loopBeats;
     let best = null, bd = 1e9;
@@ -1924,6 +2112,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     const offMs = bd * P * 1000;
     const toneOk = best.tone === 'x' || best.tone === ev.tone;
     const good = Math.abs(offMs) <= 50 && toneOk;
+    hitDrum(drum, ev, !toneOk ? 'bad' : S.set.latencyMs == null ? 'good' : Math.abs(offMs) <= 25 ? 'good' : Math.abs(offMs) <= 50 ? 'ok' : 'bad');
+    if (!toneOk) warnZone(drum, best.tone);
     if (S.set.latencyMs != null) { $('#pLiveOff').textContent = (offMs > 0 ? '+' : '') + Math.round(offMs); $('#pLiveOffL').textContent = Math.abs(offMs) <= 25 ? 'ms · tight' : offMs < 0 ? 'ms early' : 'ms late'; }
     else { $('#pLiveOff').textContent = ev.tone; $('#pLiveOffL').textContent = toneOk ? 'right tone' : 'wanted ' + best.tone; }
     const cell = $('#pGrid').querySelector(`[data-i="${best.i}"]`);
@@ -1943,6 +2133,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     const audio = takeAudio(), audioT0 = AU.det ? AU.det.timeOffset : 0, sr = AU.ctx ? AU.ctx.sampleRate : 48000;
     SES = null; stopAudioSession();
     const g = $('#pGrid').querySelector('.now'); if (g) g.classList.remove('now');
+    cueDrum($('#drumP'), null);
     if (s.hits.length < 3) { notice('#pNotice', '<b>I didn\'t hear enough hits.</b> Point the bottom of the phone at the drum, check <b>Setup → Microphone</b> (sensitivity and level), and try again.'); return; }
     const opts = { bpm: s.bpm };
     if (s.metro !== 'off') {
@@ -2159,12 +2350,12 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     $('#fResults').hidden = true;
     $('#fStart').textContent = 'Stop'; $('#fStart').classList.add('on');
     status('Listening…', true); wake(true);
-    resetFreeStats();
+    resetFreeStats(); DANIM++; resetDrum($('#drumF'));
     AU.onHit = ev => {
       const s = SES; if (!s || s.kind !== 'free') return;
       s.hits.push(ev);
       if (S.tones.calibrated) labelHits([ev]); else labelHits(s.hits);
-      flashDrum($('#drumF'), ev.tone, strengthOf(ev));
+      hitDrum($('#drumF'), ev);
       updateFreeStats(s.hits.slice(-48), s.hits);
     };
     const loop = () => { if (!SES || SES.kind !== 'free') return; drawStrip(SES.hits, AU.ctx.currentTime); RAF = requestAnimationFrame(loop); };
@@ -2323,6 +2514,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     finishFree({ hits: d.hits, auto: true, demo: true });
     const a = AU.ac(); void a;
     PLAY = AU.play(d.mono, d.sr, () => { PLAY = null; });
+    animateDrum($('#drumF'), d.hits, PLAY.t0);
     toast('Demo: a simulated player is playing ' + curRaw().name);
   };
 
@@ -2338,6 +2530,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     const clicks = []; for (let b = 0; b < beats; b++) clicks.push(0.15 + b * P);
     const mono = SY.render({ sr, events: perf.events, clicks, clickAmp: 0.05, duration: 0.15 + beats * P + 0.5, seed: 4 });
     PLAY = AU.play(mono, sr, () => { stopPlayback(); });
+    animateDrum($('#drumP'), perf.events.filter(e => !e.extra), PLAY.t0);
     if (btn) { btn.dataset.l = btn.dataset.l || btn.textContent; btn.classList.add('playbtn'); btn.textContent = '■ Stop'; }
   }
   $('#pListen').onclick = e => hearRhythm(curRaw(), curBpm(), e.currentTarget);
@@ -2484,15 +2677,16 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     if (SES) stopSession();
     try { AU.ac(); await AU.mic(); } catch (err) { $('#calMsg').innerHTML = micBlockedHTML(err) + ' You can also teach tones from a recording:'; addCalFile(); return; }
     const got = [];
-    SES = { kind: 'calib', tone, done: () => { renderCalib(); } };
+    SES = { kind: 'calib', tone, done: () => { renderCalib(); cueDrum($('#drumC'), null); } };
     b.classList.add('live'); status('Hit ' + E.TONE_NAMES[tone] + ' 6 times', true);
+    const cd = $('#drumC'); resetDrum(cd); cueDrum(cd, tone);
     $('#calMsg').textContent = `Hit the ${E.TONE_NAMES[tone].toLowerCase()} 6 times, about one per second.`;
     AU.onHit = ev => {
-      got.push(ev.vec);
+      got.push(ev.vec); hitDrum(cd, Object.assign({}, ev, { tone }));
       const dots = b.querySelectorAll('.dots i'); dots.forEach((d, i) => d.classList.toggle('on', i < got.length));
       if (got.length >= 6) {
         S.tones.clear(tone); got.forEach(v => S.tones.examples[tone].push(v)); S.tones.fit(); saveTones();
-        const s = SES; SES = null; stopAudioSession(); b.classList.remove('live');
+        const s = SES; SES = null; stopAudioSession(); b.classList.remove('live'); cueDrum(cd, null);
         renderCalib(); $('#calMsg').textContent = `${E.TONE_NAMES[tone]} learned.` + (S.tones.calibrated ? ' Tap "Test tones" to check.' : ' Teach at least one more tone.');
         void s;
       }
@@ -2519,11 +2713,12 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     try { AU.ac(); await AU.mic(); } catch (err) { $('#calMsg').innerHTML = micBlockedHTML(err); return; }
     const seen = [];
     SES = { kind: 'caltest', done: () => { $('#calTest').textContent = 'Test tones'; } };
-    $('#calTest').textContent = 'Stop test'; status('Testing tones', true);
+    $('#calTest').textContent = 'Stop test'; status('Testing tones', true); resetDrum($('#drumC'));
     $('#calMsg').textContent = 'Hit any tone…';
     AU.onHit = ev => {
       seen.push(ev);
       if (S.tones.calibrated) labelHits([ev]); else labelHits(seen);
+      hitDrum($('#drumC'), ev);
       const c = ev.conf != null ? ` (${Math.round(ev.conf * 100)}% sure)` : '';
       $('#calMsg').innerHTML = `Heard: <b class="t-${ev.tone}">${E.TONE_NAMES[ev.tone]}</b>${c} · cavity ≈${Math.round(ev.lowPeak)} Hz · ${Math.round(ev.levelDb)} dB`;
     };
