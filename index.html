@@ -1359,16 +1359,22 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     const total = Math.ceil((rel[rel.length - 1] + 1) / steps) * steps;
     const cells = new Array(total).fill('-');
     rel.forEach((i, k) => { if (i >= 0 && i < total && cells[i] === '-') cells[i] = hits[k].tone || 'x'; });
-    // detect repetition: smallest loop of 1, 2 or 4 bars that agrees ≥ 70 %
+    // detect repetition: the smallest loop of 1, 2 or 4 bars that agrees ≥ 70 %
+    // and is not clearly beaten by a longer loop (a 4-bar phrase whose last bar
+    // has a fill agrees ~85 % at 1 bar but ~100 % at 4: keep the fill)
     const barsTotal = total / steps;
     let loopBars = barsTotal;
+    const cand = [];
     for (const lb of [1, 2, 4]) {
       if (lb >= barsTotal) break;
       const L = lb * steps;
       let agree = 0, cmp = 0;
       for (let i = L; i < total; i++) { if (cells[i] !== '-' || cells[i % L] !== '-') { cmp++; if (cells[i] === cells[i % L]) agree++; } }
-      if (cmp && agree / cmp >= 0.7) { loopBars = lb; break; }
+      cand.push({ lb, a: cmp ? agree / cmp : 0 });
     }
+    const bestA = Math.max(0, ...cand.map(c => c.a));
+    const pick = cand.find(c => c.a >= 0.7 && c.a >= bestA - 0.05);
+    if (pick) loopBars = pick.lb;
     const L = loopBars * steps;
     const out = [];
     for (let i = 0; i < L; i++) {
@@ -1582,6 +1588,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     { id: 'paradiddle', name: 'Paradiddle tones', level: 2, bpm: 75, beats: 4, steps: 16, pattern: 'L-H-L-L-H-L-H-H-', desc: 'RLRR LRLL sticking turned into low/high tones.' },
     { id: 'callresp', name: 'Call and response (2 bars)', level: 2, bpm: 84, beats: 4, steps: 8, pattern: 'L-L-H-S-H-H-L---', desc: 'Bar 1 asks, bar 2 answers. Eighth-note grid.' },
     { id: 'martillo', name: 'Martillo (simplified)', level: 2, bpm: 100, beats: 4, steps: 16, pattern: 'x-x-x-x-x-x-H-L-', desc: 'The classic bongó groove: light touches, then open high on 4 and open low on the & of 4.' },
+    { id: 'chispon', name: 'Chispón (son)', level: 1, bpm: 96, beats: 4, steps: 16, pattern: 'x-x-H-L-x-x-H-L-', desc: 'Short son groove for a song with trumpets: two soft touches, then "chis" (high) and "PÓN" (low), twice a bar. Chispón, chispón.' },
+    { id: 'chispon4', name: 'Chispón with a roll (4 bars)', level: 2, bpm: 96, beats: 4, steps: 16, pattern: 'x-x-H-L-x-x-H-L-' + 'x-x-H-L-x-x-H-L-' + 'x-x-H-L-x-x-H-L-' + 'x-x-H-L-HHHHS---', desc: 'Three bars of chispón, then the change: a quick roll on the high side (tr-r-r-r) into a slap on 4 and a breath. Repeat.' },
     { id: 'sonclave', name: 'Son clave 3-2', level: 2, bpm: 90, beats: 4, steps: 16, pattern: 'H--H--H---H-H---', desc: 'The son clave played on the high cavity. 3 side first, then 2.' },
     { id: 'rumbaclave', name: 'Rumba clave 3-2', level: 3, bpm: 90, beats: 4, steps: 16, pattern: 'H--H---H--H-H---', desc: 'Like son clave, but the third note of the 3 side is pushed late.' },
     { id: 'cumbia', name: 'Cumbia (simplified)', level: 2, bpm: 92, beats: 4, steps: 16, pattern: 'L---H-S-L---H-S-', desc: 'Low on 1 and 3, high on 2 and 4, slap on the offbeat that pushes the groove.' },
