@@ -255,6 +255,61 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 .km-how p{margin:4px 0 0}
 @media(max-width:600px){h1{font-size:30px}.score{grid-template-columns:1fr;justify-items:start}.part{grid-template-columns:80px minmax(0,1fr) 40px}.slider{grid-template-columns:84px minmax(0,1fr) 60px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* lesson: syllables, counts and hands, like a printed practice sheet */
+:root{--cL:#1d5fa0;--cH:#c4420c;--cS:#7d2fb6;--navy:#1d3150;--paper:light-dark(#f7f5f0,#17150f);--paperInk:light-dark(#1d3150,#dfe6f0)}
+.thead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.lesson-open{flex:none;min-height:40px;margin-top:8px;padding:0 14px;border-radius:999px;border:1px solid #5a4430;background:#2a1e14;color:#f3e7d6;font:600 14px var(--body);white-space:nowrap}
+.lseq{display:grid;gap:10px}
+.lt{font:800 12.5px/1 var(--body);letter-spacing:.05em;margin:2px 0 6px}
+.lg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px 6px;align-items:center}
+.lg.many{gap:3px}
+.lcnt{text-align:center;font:600 13px/1.2 var(--body)}
+.lcnt.on{font-weight:800}
+.lc{height:42px;border-radius:8px;display:grid;place-items:center;font:700 16px/1 var(--body);white-space:nowrap;overflow:hidden;color:#fff}
+.lc.dbl{font-size:13.5px;letter-spacing:-.01em}
+.lg.many .lc{font-size:12.5px;height:38px}
+.lc.cL{background:var(--cL)}.lc.cH{background:var(--cH)}.lc.cS{background:var(--cS)}
+.lc.cx{background:#dde5ef;color:#1d3150}
+.lc.r{background:#ece8e2;color:#8a8178}
+.lc.mix{background:linear-gradient(90deg,var(--a) 50%,var(--b) 50%);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.lc.now{outline:3px solid #fff;outline-offset:1px;z-index:1}
+.lc.hitok{animation:hitok .35s}.lc.hitbad{animation:hitbad .35s}
+.lh{text-align:center;font:600 11.5px/1.2 var(--body);white-space:nowrap}
+/* on the dark practice band */
+.hero-seq .lt{color:#cdbba5}.hero-seq .lcnt{color:#e5bd84}.hero-seq .lh{color:#a99d90}
+.hero-seq .lc.r{background:#2a1e14;color:#7d6a55}
+/* the lesson sheet */
+.sheet-in.lesson{padding:0;max-height:94vh;background:var(--paper);color:var(--paperInk);width:min(760px,100%)}
+.sheet-in.lesson #sheetTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sheet-in.lesson>.row{padding:0 18px calc(16px + var(--safeB))}
+.lhead{background:var(--navy);color:#fff;padding:22px 20px 18px}
+.lkick{font:700 12.5px/1 var(--body);letter-spacing:.05em;color:#9fb8dc}
+.ltitle{font:800 clamp(24px,6.5vw,32px)/1.1 var(--body);margin:8px 0 6px;text-wrap:balance}
+.lsub{margin:0;color:#d5deea;font-size:15px}
+.lbody{padding:6px 20px 18px}
+.lsec{font:800 15.5px/1.2 var(--body);letter-spacing:.04em;margin:22px 0 10px;color:var(--paperInk)}
+.l01{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center}
+.ldrum{display:grid;grid-template-columns:1.55fr 1fr;gap:8px;padding:8px;background:#e2c49a;border-radius:12px;width:min(320px,100%)}
+.ldrum.rev .lz.cL{order:2}
+.lz{border-radius:8px;padding:12px 8px;text-align:center;color:#fff;display:grid;gap:2px}
+.lz b{font:800 20px/1.1 var(--body)}.lz small{font-size:12.5px;opacity:.9}
+.lz.cL{background:var(--cL)}.lz.cH{background:var(--cH)}.lz.cS{background:var(--cS)}
+.lz.edge{grid-column:1/-1;order:3;padding:6px}
+.llegend{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;font-size:14.5px;flex:1 1 230px}
+.llegend dt{font-weight:800}.llegend dd{margin:0}
+.lnote{font-size:13.5px;color:light-dark(#5b6577,#a9b4c6);margin:0 0 10px}
+.lseq+.lnote{margin-top:12px}
+.paper .lt{color:var(--paperInk)}.paper .lcnt{color:var(--paperInk)}.paper .lh{color:light-dark(#5b6577,#a9b4c6)}
+.paper .lc.now{outline-color:var(--paperInk)}
+.lbanner{background:var(--navy);color:#fff;text-align:center;font:800 12.5px/1.3 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:9px 12px;border-radius:8px;margin:12px 0 2px}
+.lspeeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lsp{border:0;border-radius:10px;padding:14px 12px;text-align:left;background:light-dark(#e6ebf2,#232833);color:var(--paperInk);display:grid;gap:4px;min-height:64px}
+.lsp b{font:800 clamp(18px,5vw,24px)/1 var(--body)}.lsp small{font-size:13px;color:light-dark(#5b6577,#a9b4c6)}
+.lsp:focus-visible{outline:2px solid var(--paperInk);outline-offset:2px}
+.lfoot{font-size:13px;color:light-dark(#5b6577,#a9b4c6);margin:14px 0 6px}
+.lact{margin-top:10px}
+@media(max-width:420px){.lg{gap:4px 4px}.lc{font-size:15px}.lc.dbl{font-size:12.5px}.lsp{padding:12px 10px}}
 </style>
 </head>
 <body>
@@ -269,11 +324,14 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     <div class="hero">
       <div class="hero-in">
         <div class="target">
-          <button class="rh-pick" id="rhPick" aria-label="Choose rhythm">
-            <span class="rh-name" id="rhName">Rock beat</span>
-            <span class="rh-meta" id="rhMeta">4/4 · 16 steps</span>
-          </button>
-          <div class="grid" id="pGrid" aria-label="Target pattern"></div>
+          <div class="thead">
+            <button class="rh-pick" id="rhPick" aria-label="Choose rhythm">
+              <span class="rh-name" id="rhName">Rock beat</span>
+              <span class="rh-meta" id="rhMeta">4/4 · 16 steps</span>
+            </button>
+            <button class="lesson-open" id="pLesson">Ver lección</button>
+          </div>
+          <div class="lseq hero-seq" id="pGrid" aria-label="Target pattern: syllables, counts and hands"></div>
         </div>
         <div class="drumwrap">
           <svg class="drum" id="drumP" viewBox="0 0 360 238" role="img" aria-label="Hit map: the bongo cajón seen from above, with a zone for each sound"></svg>
@@ -1580,13 +1638,14 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   else root.BongoRhythms = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  return [
+  const LIB = [
     { id: 'pulse', name: 'Steady pulse', level: 1, bpm: 70, beats: 4, steps: 16, pattern: 'L---L---L---L---', desc: 'Warm-up: low cavity on every beat. Lock in with the click.' },
     { id: 'eighths', name: 'Low–high eighths', level: 1, bpm: 80, beats: 4, steps: 16, pattern: 'L-H-L-H-L-H-L-H-', desc: 'Alternate the two cavities in even eighth notes.' },
     { id: 'rock', name: 'Rock beat', level: 1, bpm: 90, beats: 4, steps: 16, pattern: 'L---S---L-L-S---', desc: 'Bass on 1, 3 and the & of 3, slap on the backbeat (2 and 4).' },
     { id: 'ghost', name: 'Backbeat with ghost notes', level: 2, bpm: 88, beats: 4, steps: 16, pattern: 'L-x-S-x-L-x-S-x-', desc: 'Soft touches (x, any tone) between the bass and slap strokes.' },
     { id: 'paradiddle', name: 'Paradiddle tones', level: 2, bpm: 75, beats: 4, steps: 16, pattern: 'L-H-L-L-H-L-H-H-', desc: 'RLRR LRLL sticking turned into low/high tones.' },
     { id: 'callresp', name: 'Call and response (2 bars)', level: 2, bpm: 84, beats: 4, steps: 8, pattern: 'L-L-H-S-H-H-L---', desc: 'Bar 1 asks, bar 2 answers. Eighth-note grid.' },
+    { id: 'tropical', name: 'Continuous tropical groove (2 bars)', level: 3, bpm: 80, speeds: [65, 80, 110], beats: 4, steps: 16, pattern: 'L-x-H-x---L-H-xx' + 'H-x-L-H-xxL-H---', desc: 'Syncopation, double strokes and joining the two bars without adding time.' },
     { id: 'martillo', name: 'Martillo (simplified)', level: 2, bpm: 100, beats: 4, steps: 16, pattern: 'x-x-x-x-x-x-H-L-', desc: 'The classic bongó groove: light touches, then open high on 4 and open low on the & of 4.' },
     { id: 'son', name: 'Son cubano (classic martillo)', level: 2, bpm: 100, beats: 4, steps: 16, pattern: 'H-x-H-x-H-x-L-x-', desc: 'The traditional son bongó groove: strong-hand tones on the small side on 1, 2 and 3, the open low "PÓN" on 4, soft support-hand touches on every &.' },
     { id: 'son4', name: 'Son cubano with a repique (4 bars)', level: 3, bpm: 100, beats: 4, steps: 16, pattern: 'H-x-H-x-H-x-L-x-' + 'H-x-H-x-H-x-L-x-' + 'H-x-H-x-H-x-L-x-' + 'H-x-H-x-SHSHL-L-', desc: 'Three bars of martillo, then a short repique: slap-tone-slap-tone on beat 3 and two open lows to close the phrase.' },
@@ -1602,6 +1661,32 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     { id: 'shuffle', name: 'Shuffle (12/8)', level: 2, bpm: 85, beats: 4, steps: 12, pattern: 'L-SL-SL-SL-S', desc: 'Long-short triplet swing: low on the beat, slap on the "let".' },
     { id: 'roll16', name: '16th-note low/high roll', level: 3, bpm: 70, beats: 4, steps: 16, pattern: 'LHLHLHLHLHLHLHLH', desc: 'Even 16ths, alternating cavities. A speed and evenness builder.' }
   ];
+  // Spanish names and descriptions (the lesson view and the rhythm lists use them)
+  const ES = {
+    pulse: ['Pulso constante', 'Calentamiento: TUM en cada pulso. Ajústate al clic.'],
+    eighths: ['Corcheas grave–agudo', 'Alterna los dos lados en corcheas parejas.'],
+    rock: ['Ritmo de rock', 'TUM en el 1, el 3 y el «y» del 3; PA en el 2 y el 4.'],
+    ghost: ['Contratiempo con notas fantasma', 'Toques suaves (ti) entre el TUM y el PA.'],
+    paradiddle: ['Paradiddle en tonos', 'El paradiddle (D I D D · I D I I) convertido en grave y agudo.'],
+    callresp: ['Pregunta y respuesta (2 compases)', 'El compás 1 pregunta y el 2 responde. En corcheas.'],
+    tropical: ['Ritmo tropical continuo', 'Síncopas, golpes dobles y unión de los compases.'],
+    martillo: ['Martillo (simplificado)', 'Toques suaves y luego TA en el 4 y TUM en el «y» del 4.'],
+    son: ['Son cubano (martillo clásico)', 'El martillo tradicional del son: TA en el 1, 2 y 3, el TUM abierto en el 4 y toques suaves en cada «y».'],
+    son4: ['Son cubano con repique (4 compases)', 'Tres compases de martillo y un repique corto: PA-TA-PA-TA en el 3 y dos TUM para cerrar la frase.'],
+    chispon: ['Chispón (son)', 'Son cortico y pegajoso: dos toques suaves y luego «chis» (TA) y «PÓN» (TUM), dos veces por compás.'],
+    chispon4: ['Chispón con redoble (4 compases)', 'Tres compases de chispón y el cambio: un redoble en el lado agudo que remata con PA en el 4, y un respiro.'],
+    bolero: ['Bolero (lento, para acompañar)', 'Canciones lentas: TUM en el 1 y el 3, TA en el «y» del 2 y en el 4, toques suaves en medio. Toca bajito.'],
+    bolero4: ['Bolero con adorno (4 compases)', 'Tres compases de bolero y un «chis-chis-PÓN» suave en el 4 que te devuelve al 1.'],
+    sonclave: ['Clave de son 3-2', 'La clave del son en el lado agudo: primero el lado de 3, luego el de 2.'],
+    rumbaclave: ['Clave de rumba 3-2', 'Como la clave de son, pero la tercera nota del lado de 3 va un poco más tarde.'],
+    cumbia: ['Cumbia (simplificada)', 'TUM en el 1 y el 3, TA en el 2 y el 4, y un PA a contratiempo que empuja el ritmo.'],
+    dembow: ['Dembow (reguetón)', 'TUM en cada pulso y PA en los contratiempos del dembow.'],
+    bembe: ['Bembé 6/8', 'La campana de 12/8 en el lado agudo, anclada con TUM en el 1.'],
+    shuffle: ['Shuffle (12/8)', 'Swing largo-corto en tresillos: TUM en el pulso, PA en la última del tresillo.'],
+    roll16: ['Redoble en semicorcheas', 'Semicorcheas parejas alternando grave y agudo. Para velocidad y control.']
+  };
+  LIB.forEach(r => { if (ES[r.id]) r.es = { name: ES[r.id][0], desc: ES[r.id][1] }; });
+  return LIB;
 });
 
 </script>
@@ -1622,7 +1707,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     get(k, d) { try { const v = localStorage.getItem('bc1.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('bc1.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
   };
-  const DEF = { sensitivity: 0.7, latencyMs: null, metro: 'countin', countIn: 1, bars: 4, volume: 0.7, rid: 'rock', bpm: {}, lowSide: 'left' };
+  const DEF = { sensitivity: 0.7, latencyMs: null, metro: 'countin', countIn: 1, bars: 4, volume: 0.7, rid: 'rock', bpm: {}, lowSide: 'left', lang: 'es' };
   const S = {
     set: Object.assign({}, DEF, store.get('settings', {})),
     custom: store.get('rhythms', []).filter(r => r && r.id && r.pattern),
@@ -1653,7 +1738,9 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   }
   function status(msg, on) { const s = $('#status'); s.textContent = msg; s.classList.toggle('on', !!on); }
   function notice(id, html) { const n = $(id); if (!html) { n.hidden = true; n.innerHTML = ''; return; } n.innerHTML = html; n.hidden = false; }
-  function sheet(title, html) {
+  function sheet(title, html, cls) {
+    $('#sheet .sheet-in').className = 'sheet-in' + (cls ? ' ' + cls : '');
+    $('#sheetClose').textContent = cls === 'lesson' && S.set.lang !== 'en' ? 'Cerrar' : 'Close';
     $('#sheetTitle').textContent = title; $('#sheetBody').innerHTML = html; $('#sheet').hidden = false;
     setTimeout(() => { const f = $('#sheetBody button, #sheetBody a'); if (f) f.focus(); }, 30);
   }
@@ -2004,12 +2091,190 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   }
   function stopPlayback() { if (PLAY) { try { PLAY.src.stop(); } catch (e) { /* ended */ } PLAY = null; } $$('.playbtn').forEach(b => { b.textContent = b.dataset.l; }); }
 
+  /* ---------- lesson view: syllables, counts and hands, like a practice sheet ---------- */
+  // A cell is half a beat (two 16ths) on a 16th grid, else one step. TUM = low,
+  // TA = high, PA = slap, ti = soft; two strokes in one cell read "ti-ti".
+  // Hands follow the box: the hand on the big side plays TUM, the other hand
+  // plays TA, PA and ti; two same-hand strokes in one cell start with the other
+  // hand (ti-ti = I-D), as on a printed practice sheet.
+  const SYL = { L: 'TUM', H: 'TA', S: 'PA', x: 'ti' };
+  const LTXT = {
+    es: {
+      and: 'y', a: 'a', rest: 'Pausa', bar: 'COMPÁS', bars: 'COMPASES', hand: { I: 'I', D: 'D' }, handName: { I: 'izquierda', D: 'derecha' },
+      kicker: 'BONGÓ CAJÓN / NIVEL', open: 'Ver lección', lesson: 'Lección', practise: 'Practicar este ritmo', hear: '▶ Escuchar', other: 'English',
+      s1: 'GOLPES Y MANOS', s2: 'SECUENCIA COMPLETA', s3: 'PRACTICA LA UNIÓN', s4: 'VELOCIDAD DE PRÁCTICA',
+      low: 'Grave', high: 'Agudo', edge: 'Borde',
+      legL: h => `Grave marcado (${h})`, legH: h => `Agudo fuerte (${h})`, legS: h => `Slap en el borde de enfrente (${h})`, legx: h => `Agudo suave (${h})`,
+      legDblSoft: h => `Dos golpes suaves (${h})`, legDbl: h => `Dos golpes rápidos (${h})`,
+      cell: { 1: 'Cada casilla = un pulso', 2: 'Cada casilla = medio pulso', 3: 'Cada casilla = un tercio de pulso (tresillo)' },
+      dblNote: 'dos sílabas juntas = dos golpes de ¼ de pulso',
+      back: n => n > 1 ? `Al terminar el compás ${n}, vuelve al 1 sin añadir tiempo` : 'Al terminar el compás, vuelve al 1 sin añadir tiempo',
+      join: n => `Final del compás ${n} → Inicio del compás 1`,
+      silence: (d, h, s) => `El silencio final dura ${d}. Prepara la ${h} para el ${s}.`,
+      noSilence: (s1, h1, s2, h2) => `Sin pausa: del ${s1} (${h1}) pasas directo al ${s2} del 1 con la ${h2}.`,
+      dur: b => ({ 0.5: 'medio pulso', 1: 'un pulso', 1.5: 'pulso y medio', 2: 'dos pulsos' })[b] || (Math.abs(b - 1 / 3) < 0.01 ? 'un tercio de pulso' : Math.abs(b - 2 / 3) < 0.01 ? 'dos tercios de pulso' : `${+b.toFixed(2)} pulsos`),
+      speeds: ['Aprende la unión', 'Mantén el pulso', 'Toca sin detenerte'],
+      foot: (c, I, D) => `Cuenta «${c}» en cada compás. ${I} = izquierda; ${D} = derecha. Las manos siguen tu cajón: el TUM va con la mano del lado grande (si lo tienes al revés, usa «⇄ Swap sides»).`
+    },
+    en: {
+      and: '&', a: 'a', rest: 'Rest', bar: 'BAR', bars: 'BARS', hand: { I: 'L', D: 'R' }, handName: { I: 'left', D: 'right' },
+      kicker: 'BONGO CAJÓN / LEVEL', open: 'Open lesson', lesson: 'Lesson', practise: 'Practise this rhythm', hear: '▶ Listen', other: 'Español',
+      s1: 'STROKES AND HANDS', s2: 'FULL SEQUENCE', s3: 'PRACTISE THE JOIN', s4: 'PRACTICE SPEEDS',
+      low: 'Low', high: 'High', edge: 'Edge',
+      legL: h => `Low, marked (${h})`, legH: h => `High, strong (${h})`, legS: h => `Slap on the front edge (${h})`, legx: h => `High, soft (${h})`,
+      legDblSoft: h => `Two soft strokes (${h})`, legDbl: h => `Two quick strokes (${h})`,
+      cell: { 1: 'Each box = one beat', 2: 'Each box = half a beat', 3: 'Each box = a third of a beat (triplet)' },
+      dblNote: 'two syllables together = two strokes of ¼ beat',
+      back: n => n > 1 ? `After bar ${n}, go straight back to 1 without adding time` : 'At the end of the bar, go straight back to 1 without adding time',
+      join: n => `End of bar ${n} → start of bar 1`,
+      silence: (d, h, s) => `The final rest lasts ${d}. Get your ${h} hand ready for the ${s}.`,
+      noSilence: (s1, h1, s2, h2) => `No rest: from the ${s1} (${h1}) go straight to the ${s2} on 1 with the ${h2} hand.`,
+      dur: b => ({ 0.5: 'half a beat', 1: 'one beat', 1.5: 'a beat and a half', 2: 'two beats' })[b] || (Math.abs(b - 1 / 3) < 0.01 ? 'a third of a beat' : Math.abs(b - 2 / 3) < 0.01 ? 'two thirds of a beat' : `${+b.toFixed(2)} beats`),
+      speeds: ['Learn the join', 'Hold the pulse', 'Play without stopping'],
+      foot: (c, I, D) => `Count “${c}” in every bar. ${I} = left; ${D} = right. Hands follow your box: TUM goes with the hand on the big side (if yours is the other way round, use “⇄ Swap sides”).`
+    }
+  };
+  const lang = () => (S.set.lang === 'en' ? 'en' : 'es');
+  const LT = () => LTXT[lang()];
+  const rName = r => (lang() === 'es' && r.es ? r.es.name : r.name);
+  const rDesc = r => (lang() === 'es' && r.es ? r.es.desc : r.desc) || '';
+  const natHand = t => ((t === 'L') === (S.set.lowSide !== 'right') ? 'I' : 'D');
+
+  function lessonModel(raw) {
+    const R = E.parseRhythm(raw), pat = R.pattern, steps = R.steps, spb = steps / R.beats;
+    const per = spb === 4 ? 2 : 1, cpb = spb / per, nb = Math.max(1, Math.ceil(pat.length / steps)), ncell = steps / per;
+    const bars = [];
+    for (let b = 0; b < nb; b++) {
+      const cells = [];
+      for (let c = 0; c < ncell; c++) {
+        const idx = [], notes = [];
+        for (let k = 0; k < per; k++) {
+          const i = b * steps + c * per + k; idx.push(i);
+          const t = toneOf(pat[i] || '-'); if (t) notes.push({ t, k, hand: natHand(t) });
+        }
+        if (notes.length === 2 && notes[0].hand === notes[1].hand) notes[0].hand = notes[0].hand === 'I' ? 'D' : 'I';
+        cells.push({ c, idx, notes });
+      }
+      bars.push({ b, key: pat.slice(b * steps, (b + 1) * steps), cells });
+    }
+    return { raw, R, bars, cpb, per, ncell };
+  }
+  function countLabel(c, cpb) {
+    const k = c % cpb, t = LT();
+    if (!k) return String(c / cpb + 1);
+    return cpb === 2 ? t.and : cpb === 3 ? (k === 1 ? t.and : t.a) : '·';
+  }
+  function cellSyl(cell) {
+    const n = cell.notes;
+    if (!n.length) return '—';
+    if (n.length === 1) return (n[0].k ? '·' : '') + SYL[n[0].t];
+    return n.map(x => SYL[x.t]).join('-');
+  }
+  const cellHand = cell => cell.notes.length ? cell.notes.map(x => LT().hand[x.hand]).join('-') : LT().rest;
+  function cellLook(cell) {
+    const n = cell.notes;
+    if (!n.length) return { cls: 'lc r' };
+    if (n.length === 1 || n[0].t === n[1].t) return { cls: `lc c${n[0].t}${n.length > 1 ? ' dbl' : ''}` };
+    return { cls: 'lc mix dbl', style: `--a:var(--c${n[0].t});--b:var(--c${n[1].t})` };
+  }
+  function seqRowHTML(m, cells, title, idxs) {
+    const n = cells.length;
+    return `<div class="lrow">${title ? `<div class="lt">${esc(title)}</div>` : ''}<div class="lg${n > 8 ? ' many' : ''}" style="--n:${n}">${
+      cells.map(c => `<span class="lcnt${c.c % m.cpb ? '' : ' on'}">${countLabel(c.c, m.cpb)}</span>`).join('')}${
+      cells.map((c, j) => { const k = cellLook(c); return `<span class="${k.cls}"${k.style ? ` style="${k.style}"` : ''}${idxs ? ` data-steps="${idxs[j].join(' ')}"` : ''}>${cellSyl(c)}</span>`; }).join('')}${
+      cells.map(c => `<span class="lh">${n > 8 && !c.notes.length ? '·' : cellHand(c)}</span>`).join('')}</div></div>`;
+  }
+  // collapse: merge consecutive identical bars into one row ("BARS 1–3 ×3")
+  function seqHTML(m, collapse, titles) {
+    const t = LT(), groups = [];
+    for (const bar of m.bars) {
+      const g = groups[groups.length - 1];
+      if (collapse && g && g.key === bar.key) g.bars.push(bar.b); else groups.push({ key: bar.key, bars: [bar.b], cells: bar.cells });
+    }
+    const show = titles || m.bars.length > 1;
+    return groups.map(g => {
+      const a = g.bars[0] + 1, z = g.bars[g.bars.length - 1] + 1;
+      const title = !show ? '' : g.bars.length > 1 ? `${t.bars} ${a}–${z} · ×${g.bars.length}` : `${t.bar} ${a}`;
+      return seqRowHTML(m, g.cells, title, g.cells.map((c, j) => g.bars.flatMap(b => m.bars[b].cells[j].idx)));
+    }).join('');
+  }
+  const r5 = v => Math.round(v / 5) * 5;
+  function lessonSpeeds(raw) {
+    const s = Array.isArray(raw.speeds) && raw.speeds.length === 3 ? raw.speeds : [r5(raw.bpm * 0.8), raw.bpm, r5(raw.bpm * 1.3)];
+    return s.map(v => clamp(Math.round(v), 30, 260));
+  }
+  function lessonHTML(raw) {
+    const m = lessonModel(raw), t = LT(), H = h => t.hand[h], hn = h => t.handName[h];
+    const used = new Set(), dbl = new Map();
+    m.bars.forEach(b => b.cells.forEach(c => { c.notes.forEach(n => used.add(n.t)); if (c.notes.length === 2 && !dbl.has(cellSyl(c))) dbl.set(cellSyl(c), c); }));
+    const legend = [
+      used.has('L') && ['TUM', t.legL(hn(natHand('L')))],
+      used.has('H') && ['TA', t.legH(hn(natHand('H')))],
+      used.has('S') && ['PA', t.legS(hn(natHand('S')))],
+      used.has('x') && ['ti', t.legx(hn(natHand('x')))],
+      ...[...dbl].map(([syl, c]) => [syl, (c.notes.every(n => n.t === 'x') ? t.legDblSoft : t.legDbl)(cellHand(c))])
+    ].filter(Boolean);
+    const hiLab = ['TA', used.has('x') ? 'ti' : null].filter(Boolean).join(' / ') || 'TA';
+    const drum = `<div class="ldrum${S.set.lowSide === 'right' ? ' rev' : ''}">
+      <div class="lz cL"><b>TUM</b><small>${t.low} · ${H(natHand('L'))}</small></div>
+      <div class="lz cH"><b>${hiLab}</b><small>${t.high} · ${H(natHand('H'))}</small></div>
+      ${used.has('S') ? `<div class="lz cS edge"><b>PA</b><small>${t.edge} · ${H(natHand('S'))}</small></div>` : ''}</div>`;
+    const nb = m.bars.length, last = m.bars[nb - 1].cells, first = m.bars[0].cells, half = m.ncell / 2;
+    const joinCells = last.slice(Math.ceil(half)).concat(first.slice(0, Math.ceil(half)));
+    let trail = 0; for (let j = last.length - 1; j >= 0 && !last[j].notes.length; j--) trail++;
+    const fc = first.find(c => c.notes.length), fn = fc && fc.notes[0];
+    const lc = [...last].reverse().find(c => c.notes.length), ln = lc && lc.notes[lc.notes.length - 1];
+    const joinNote = !fn ? '' : trail ? t.silence(t.dur(trail / m.cpb), hn(fn.hand), SYL[fn.t]) : ln ? t.noSilence(SYL[ln.t], hn(ln.hand), SYL[fn.t], hn(fn.hand)) : '';
+    const meter = m.cpb === 3 ? `${m.R.beats * 3}/8` : `${m.R.beats}/4`;
+    const countSeq = first.map(c => countLabel(c.c, m.cpb)).join(' ');
+    const sp = lessonSpeeds(raw);
+    return `<article class="lsheet">
+      <header class="lhead"><div class="lkick">${t.kicker} ${raw.level || 1}</div><div class="ltitle">${esc(rName(raw))}</div>${rDesc(raw) ? `<p class="lsub">${esc(rDesc(raw))}</p>` : ''}</header>
+      <div class="lbody">
+        <h3 class="lsec">01 / ${t.s1}</h3>
+        <div class="l01">${drum}<dl class="llegend">${legend.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>
+        <h3 class="lsec">02 / ${t.s2}</h3>
+        <p class="lnote">${meter} · ${t.cell[m.cpb] || ''}${dbl.size ? ' · ' + t.dblNote : ''}</p>
+        <div class="lseq paper">${seqHTML(m, false, true)}</div>
+        <div class="lbanner">${t.back(nb)}</div>
+        <h3 class="lsec">03 / ${t.s3}</h3>
+        <div class="lseq paper">${seqRowHTML(m, joinCells, t.join(nb), null)}</div>
+        ${joinNote ? `<p class="lnote">${joinNote}</p>` : ''}
+        <h3 class="lsec">04 / ${t.s4}</h3>
+        <div class="lspeeds">${sp.map((v, j) => `<button class="lsp" data-lbpm="${v}"><b>${v} BPM</b><small>${t.speeds[j]}</small></button>`).join('')}</div>
+        <p class="lfoot">${t.foot(countSeq, H('I'), H('D'))}</p>
+        <div class="row lact"><button class="go" data-lpractice>${t.practise}</button><button class="sec" data-lhear>${t.hear}</button><button class="sec" data-llang>${t.other}</button></div>
+      </div></article>`;
+  }
+  let LESSON = null;
+  function openLesson(id) {
+    const raw = findR(id); LESSON = raw.id;
+    sheet(rName(raw), lessonHTML(raw), 'lesson');
+  }
+  $('#sheetBody').addEventListener('click', e => {
+    if (!LESSON || !$('#sheet .sheet-in').classList.contains('lesson')) return;
+    const b = e.target.closest('button'); if (!b) return;
+    const raw = findR(LESSON);
+    if (b.dataset.lbpm || b.dataset.lpractice != null) {
+      stopPlayback(); if (S.set.rid !== raw.id) selectRhythm(raw.id);
+      if (b.dataset.lbpm) setBpm(+b.dataset.lbpm);
+      $('#sheet').hidden = true; location.hash = '#practice';
+      toast(`${rName(raw)} · ${curBpm()} BPM`);
+    } else if (b.dataset.lhear != null) {
+      hearRhythm(raw, S.set.bpm[raw.id] || raw.bpm, b);
+    } else if (b.dataset.llang != null) {
+      S.set.lang = lang() === 'es' ? 'en' : 'es'; saveSet();
+      openLesson(raw.id); renderPractice(); renderRhythmList();
+    }
+  });
+
   /* ---------- practice view ---------- */
   function renderPractice() {
     const raw = curRaw(), R = curR();
-    $('#rhName').textContent = raw.name;
-    $('#rhMeta').textContent = meterLabel(raw) + (raw.desc ? ' · ' + raw.desc : '');
-    $('#pGrid').innerHTML = gridHTML(R, 'view');
+    $('#rhName').textContent = rName(raw);
+    $('#rhMeta').textContent = meterLabel(raw) + (rDesc(raw) ? ' · ' + rDesc(raw) : '');
+    $('#pGrid').innerHTML = seqHTML(lessonModel(raw), true); void R;
+    $('#pLesson').textContent = LT().open;
     $('#bpmVal').textContent = curBpm();
     $('#optBars').value = String(S.set.bars);
     $('#optMetro').value = S.set.metro;
@@ -2032,9 +2297,10 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   $('#optBars').onchange = e => { S.set.bars = +e.target.value; saveSet(); };
   $('#optMetro').onchange = e => { S.set.metro = e.target.value; saveSet(); };
   $('#rhPick').onclick = () => {
-    sheet('Choose a rhythm', `<div class="rlist">${allRhythms().map(r => `<button class="ritem${r.id === S.set.rid ? ' sel' : ''}" data-rid="${esc(r.id)}"><h3>${esc(r.name)}<small>${r.bpm} BPM</small></h3><div class="grid mini">${gridHTML(E.parseRhythm(r), 'mini')}</div></button>`).join('')}</div>`);
+    sheet('Choose a rhythm', `<div class="rlist">${allRhythms().map(r => `<button class="ritem${r.id === S.set.rid ? ' sel' : ''}" data-rid="${esc(r.id)}"><h3>${esc(rName(r))}<small>${r.bpm} BPM</small></h3><div class="grid mini">${gridHTML(E.parseRhythm(r), 'mini')}</div></button>`).join('')}</div>`);
     $$('#sheetBody [data-rid]').forEach(b => { b.onclick = () => { selectRhythm(b.dataset.rid); $('#sheet').hidden = true; }; });
   };
+  $('#pLesson').onclick = () => openLesson(S.set.rid);
   function selectRhythm(id) { S.set.rid = id; saveSet(); $('#pResults').hidden = true; renderPractice(); renderRhythmList(); }
 
   function minGapSec(R, P) { return E.minEventGapBeats(R) * P; }
@@ -2084,7 +2350,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
           const loopPos = b % R.loopBeats, cell = Math.floor(loopPos / R.stepBeats + 1e-6);
           $('#pLiveBeat').textContent = String(Math.floor(b % R.beats) + 1);
           $('#pLiveBeatL').textContent = 'bar ' + (Math.floor(b / R.beats) + 1) + (SES.loops ? ' of ' + SES.loops * R.bars : '');
-          if (cell !== SES.cell) { const g = $('#pGrid'); const old = g.querySelector('.now'); if (old) old.classList.remove('now'); const c = g.querySelector(`[data-i="${cell}"]`); if (c) c.classList.add('now'); SES.cell = cell; }
+          if (cell !== SES.cell) { const g = $('#pGrid'); const old = g.querySelector('.now'); if (old) old.classList.remove('now'); const c = g.querySelector(`[data-steps~="${cell}"]`); if (c) c.classList.add('now'); SES.cell = cell; }
           if (!SES.started) { SES.started = true; status('Play!', true); }
         }
         const nx = now < SES.tEnd - 0.05 ? nextNote(R, b) : null;
@@ -2128,7 +2394,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     if (!toneOk) warnZone(drum, best.tone);
     if (S.set.latencyMs != null) { $('#pLiveOff').textContent = (offMs > 0 ? '+' : '') + Math.round(offMs); $('#pLiveOffL').textContent = Math.abs(offMs) <= 25 ? 'ms · tight' : offMs < 0 ? 'ms early' : 'ms late'; }
     else { $('#pLiveOff').textContent = ev.tone; $('#pLiveOffL').textContent = toneOk ? 'right tone' : 'wanted ' + best.tone; }
-    const cell = $('#pGrid').querySelector(`[data-i="${best.i}"]`);
+    const cell = $('#pGrid').querySelector(`[data-steps~="${best.i}"]`);
     if (cell) { cell.classList.remove('hitok', 'hitbad'); void cell.offsetWidth; cell.classList.add(good ? 'hitok' : 'hitbad'); }
   }
 
@@ -2185,7 +2451,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     el.innerHTML = `
       <div class="score">
         <div class="dial" aria-label="Score ${res.score} out of 100"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="60" cy="60" r="54" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C * res.score / 100} ${C}"/></svg><b>${res.score}</b></div>
-        <div><div class="grade">${grade(res.score)}</div><div class="hint" style="margin:2px 0 4px">${esc(raw.name)} · ${res.targetBpm} BPM · ${esc(modeTxt)}</div>
+        <div><div class="grade">${grade(res.score)}</div><div class="hint" style="margin:2px 0 4px">${esc(rName(raw))} · ${res.targetBpm} BPM · ${esc(modeTxt)}</div>
           <div class="parts">${parts.map(([n, v]) => `<div class="part"><span>${n}</span><i><em style="width:${pct(v)}%"></em></i><span>${pct(v)}</span></div>`).join('')}</div></div>
       </div>
       <div class="stats">${stats.map(s => `<div class="stat"><b>${s.v}</b><small>${esc(s.l)}</small></div>`).join('')}</div>
@@ -2221,7 +2487,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     }).join('');
   }
   function summaryText(r, raw) {
-    return [`Bongo Coach · ${raw.name} @ ${r.targetBpm} BPM`, `Score ${r.score}/100 (${grade(r.score)})`,
+    return [`Bongo Coach · ${rName(raw)} @ ${r.targetBpm} BPM`, `Score ${r.score}/100 (${grade(r.score)})`,
       `Notes ${r.nMatched}/${r.nTargets}, extra ${r.nExtra}`, `Timing: avg ${Math.round(r.meanAbsMs)} ms, spread ±${Math.round(r.sdMs)} ms${r.mode === 'metronome' && r.offsetRemovedMs == null ? ', mean ' + Math.round(r.meanMs) + ' ms' : ''}`,
       `Tempo played ${r.playedBpm.toFixed(1)} BPM, drift ${r.driftPct.toFixed(1)}%`, `Tones matched ${Math.round(r.toneAcc * 100)}%`, ...r.tips.map(t => '• ' + t.text)].join('\n');
   }
@@ -2341,12 +2607,12 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   function renderHistory() {
     const raw = curRaw(), list = S.history.filter(h => h.rid === raw.id);
     const el = $('#pHistory');
-    if (!list.length) { el.innerHTML = `<h2>Your progress</h2><p class="hint">Your scores for ${esc(raw.name)} will show up here.</p>`; return; }
+    if (!list.length) { el.innerHTML = `<h2>Your progress</h2><p class="hint">Your scores for ${esc(rName(raw))} will show up here.</p>`; return; }
     const pts = list.slice(0, 30).reverse();
     const W = 300, H = 56, n = pts.length;
     const xy = pts.map((h, i) => [n === 1 ? W / 2 : 6 + i * (W - 12) / (n - 1), H - 6 - (h.score / 100) * (H - 12)]);
     const best = Math.max(...list.map(h => h.score));
-    el.innerHTML = `<h2>Your progress: ${esc(raw.name)}</h2>
+    el.innerHTML = `<h2>Your progress: ${esc(rName(raw))}</h2>
       <p class="hint">${list.length} take${list.length > 1 ? 's' : ''} · best ${best} · last ${list[0].score}</p>
       <svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Score history"><polyline points="${xy.map(p => p.join(',')).join(' ')}" fill="none" stroke="var(--H)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${xy.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="var(--H)"/>`).join('')}</svg>
       <ul class="hist">${list.slice(0, 6).map(h => `<li><span>${new Date(h.ts).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}<br><small>${h.bpm} BPM · ${h.src === 'file' ? 'recording' : h.mode === 'metronome' ? 'with click' : 'free tempo'}</small></span><small>±${h.ms} ms</small><b>${h.score}</b></li>`).join('')}</ul>`;
@@ -2527,7 +2793,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     const a = AU.ac(); void a;
     PLAY = AU.play(d.mono, d.sr, () => { PLAY = null; });
     animateDrum($('#drumF'), d.hits, PLAY.t0);
-    toast('Demo: a simulated player is playing ' + curRaw().name);
+    toast('Demo: a simulated player is playing ' + rName(curRaw()));
   };
 
   /* ---------- hear a rhythm ---------- */
@@ -2549,17 +2815,19 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 
   /* ---------- rhythms view ---------- */
   function renderRhythmList() {
+    const es = lang() === 'es';
     $('#rList').innerHTML = allRhythms().map(r => {
       const custom = !LIB.includes(r);
-      return `<div class="ritem${r.id === S.set.rid ? ' sel' : ''}"><h3>${esc(r.name)}<small>${custom ? 'yours · ' : ''}${r.bpm} BPM</small></h3>
+      return `<div class="ritem${r.id === S.set.rid ? ' sel' : ''}"><h3>${esc(rName(r))}<small>${custom ? 'yours · ' : ''}${r.bpm} BPM</small></h3>
         <div class="grid mini">${gridHTML(E.parseRhythm(r), 'mini')}</div>
-        <p>${esc(r.desc || meterLabel(r))}</p>
-        <div class="row"><button class="sec" data-use="${esc(r.id)}">Practise</button><button class="sec" data-hear="${esc(r.id)}">▶ Hear</button><button class="sec" data-edit="${esc(r.id)}">${custom ? 'Edit' : 'Edit a copy'}</button></div></div>`;
+        <p>${esc(rDesc(r) || meterLabel(r))}</p>
+        <div class="row"><button class="sec" data-lesson="${esc(r.id)}">${LT().lesson}</button><button class="sec" data-use="${esc(r.id)}">${es ? 'Practicar' : 'Practise'}</button><button class="sec" data-hear="${esc(r.id)}">${es ? '▶ Escuchar' : '▶ Hear'}</button><button class="sec" data-edit="${esc(r.id)}">${custom ? (es ? 'Editar' : 'Edit') : (es ? 'Editar una copia' : 'Edit a copy')}</button></div></div>`;
     }).join('');
   }
   $('#rList').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.use) { selectRhythm(b.dataset.use); location.hash = '#practice'; }
+    if (b.dataset.lesson) openLesson(b.dataset.lesson);
+    else if (b.dataset.use) { selectRhythm(b.dataset.use); location.hash = '#practice'; }
     else if (b.dataset.hear) { const r = findR(b.dataset.hear); hearRhythm(r, S.set.bpm[r.id] || r.bpm, b); }
     else if (b.dataset.edit) { loadEditor(findR(b.dataset.edit), !LIB.includes(findR(b.dataset.edit))); $('#rEditor').scrollIntoView({ behavior: 'smooth' }); }
   });
