@@ -233,7 +233,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 .drum .badge text{font-family:var(--cond);font-weight:700;fill:#fff}
 .drum .cnt{font:700 14px var(--cond);fill:#3a2814}
 .drum .cue{fill:none;stroke-width:4;opacity:0;transition:opacity .1s linear;pointer-events:none}
-.drum .cue-L{stroke:#1d5fa0}.drum .cue-H{stroke:#c4420c}.drum .cue-S{stroke:#7d2fb6}.drum .cue-x{stroke:#4a423a;stroke-dasharray:6 5}
+.drum .cue-L{stroke:#1d5fa0}.drum .cue-H{stroke:#c4420c}.drum .cue-S{stroke:#7d2fb6}.drum .cue-x{stroke:#5b6f8f;stroke-dasharray:6 5}
 .drum .cue.warn{stroke:#d22323;stroke-dasharray:none}
 .drum .mk{transform-box:fill-box;transform-origin:center;animation:mk 4.5s ease-out forwards}
 @keyframes mk{0%{opacity:0;transform:scale(1.5)}6%{opacity:1;transform:scale(1)}65%{opacity:.95}100%{opacity:0}}
@@ -245,7 +245,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 .keymap li{display:flex;gap:8px;align-items:flex-start}
 .keymap li b{color:#fff}
 .keymap i{flex:none;min-width:38px;height:22px;padding:0 6px;border-radius:11px;display:grid;place-items:center;font:700 13px/1 var(--body);font-style:normal;color:#fff;box-shadow:0 0 0 1.5px #fff}
-.keymap .kL{background:#1d5fa0}.keymap .kH{background:#c4420c}.keymap .kS{background:#7d2fb6}.keymap .kx{background:#6e645a}
+.keymap .kL{background:#1d5fa0}.keymap .kH{background:#c4420c}.keymap .kS{background:#7d2fb6}.keymap .kx{background:#dde5ef;color:#1d3150}
 .km-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:10px;font-size:13px;color:#cdbba5}
 .km-foot span{flex:1 1 220px}
 .swap{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #5a4430;background:#2a1e14;color:#f3e7d6;font:600 14px var(--body);white-space:nowrap}
@@ -1712,7 +1712,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   const SYL = { L: 'TUM', H: 'TA', S: 'PA', x: 'ti' };
   const LTXT = {
     es: {
-      zoneL: 'TUM · LADO GRANDE', zoneH: 'TA · LADO CHICO', zoneS: '▼ PA · BORDE DE ENFRENTE (SLAP) ▼', sit: '▲ aquí te sientas',
+      zoneL: h => `LADO GRANDE · ${h}`, zoneH: h => `LADO CHICO · ${h}`, zoneS: '▼ PA · BORDE DE ENFRENTE (SLAP) ▼', sit: '▲ aquí te sientas',
       word: { L: 'grave', H: 'agudo', S: 'slap', x: 'suave' }, right: 'bien', wanted: x => `tocaba ${x}`,
       km: [['TUM', 'Grave', 'palma plana en el centro del lado grande'], ['TA', 'Agudo', 'palma en el centro del lado chico'], ['PA', 'Slap', 'dedos sueltos en el borde de enfrente'], ['ti', 'Suave', 'toque ligero de dedos en el lado chico']],
       kmP: 'Tu cajón visto desde arriba. El anillo marca dónde va el próximo golpe; cada golpe deja una mano (borde verde = bien, rojo = sonido equivocado o fuera de tiempo).',
@@ -1738,7 +1738,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
       foot: (c, I, D) => `Cuenta «${c}» en cada compás. ${I} = izquierda; ${D} = derecha. Las manos siguen tu cajón: el TUM va con la mano del lado grande (si lo tienes al revés, usa «⇄ Swap sides»).`
     },
     en: {
-      zoneL: 'TUM · BIG SIDE', zoneH: 'TA · SMALL SIDE', zoneS: '▼ PA · FRONT EDGE (SLAP) ▼', sit: '▲ you sit here',
+      zoneL: h => `BIG SIDE · ${h}`, zoneH: h => `SMALL SIDE · ${h}`, zoneS: '▼ PA · FRONT EDGE (SLAP) ▼', sit: '▲ you sit here',
       word: { L: 'low', H: 'high', S: 'slap', x: 'soft' }, right: 'right sound', wanted: x => `wanted ${x}`,
       km: [['TUM', 'Low', 'flat palm, middle of the big side'], ['TA', 'High', 'palm, middle of the small side'], ['PA', 'Slap', 'loose fingers snap on the front edge'], ['ti', 'Soft', 'light fingertip touch on the small side']],
       kmP: 'Your box from above. The ring shows where the next stroke goes; each hit leaves a hand mark (green outline = right, red = wrong sound or off time).',
@@ -1821,7 +1821,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   // inside a palm zone, brighter-than-usual hits sit nearer the edge (the centre
   // of a face gives the deepest sound), and an edge hit goes on the side whose
   // cavity resonance it rings most. Both are estimates, and say so.
-  const INK = { L: '#1d5fa0', H: '#c4420c', S: '#7d2fb6', x: '#6e645a' };
+  const INK = { L: '#1d5fa0', H: '#c4420c', S: '#7d2fb6', x: '#5b6f8f' };
   const VERDICT = { good: '#157a3c', ok: '#a95a06', bad: '#b42020' };
   const DRUM = {};
   function drumGeom() {
@@ -1836,7 +1836,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     const cols = ['#f3d9ad', '#c99556', '#ecc995', '#b98249', '#f0d3a2'];
     for (let i = 0; i < 5; i++) ply += `<rect x="10" y="${200 + i * 2.4}" width="340" height="2.4" fill="${cols[i]}"/>`;
     const pad = p => `<rect x="${p.x}" y="${g.y}" width="${p.w}" height="${g.h}" rx="9"/>`;
-    const badge = (x, y, t, h) => { const w = SYL[t].length * h * 0.42 + h * 0.75; return `<g class="badge"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${INK[t]}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + h * 0.27}" text-anchor="middle" style="font-size:${h * 0.62}px">${SYL[t]}</text></g>`; };
+    const badge = (x, y, t, h) => { const w = SYL[t].length * h * 0.42 + h * 0.75; return `<g class="badge"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${t === 'x' ? '#dde5ef' : INK[t]}" stroke="${t === 'x' ? '#1d3150' : '#fff'}" stroke-width="1.5"/><text x="${x}" y="${y + h * 0.27}" text-anchor="middle" style="font-size:${h * 0.62}px${t === 'x' ? ';fill:#1d3150' : ''}">${SYL[t]}</text></g>`; };
     const lt = LT();
     const zone = (p, t) => `<circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${INK[t]}" fill-opacity=".14" stroke="${INK[t]}" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="5 4"/>`;
     const ey = g.ey + g.eh / 2;
@@ -1854,8 +1854,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     <g fill="url(#${id}-pad)" stroke="#a87440" stroke-opacity=".5">${pad(L)}${pad(H)}</g>
     <g clip-path="url(#${id}-pads)"><rect x="10" y="${g.ey}" width="340" height="${g.eh}" fill="#7d2fb6" opacity=".16"/><path d="M10 ${g.ey}H350" stroke="#7d2fb6" stroke-width="1.5" stroke-dasharray="5 4" opacity=".7"/></g>
     ${zone(L, 'L')}${zone(H, 'H')}
-    <text class="lab" x="${L.cx}" y="${g.y + 16}" text-anchor="middle">${lt.zoneL}</text>
-    <text class="lab" x="${H.cx}" y="${g.y + 16}" text-anchor="middle">${lt.zoneH}</text>
+    <text class="lab" x="${L.cx}" y="${g.y + 16}" text-anchor="middle">${lt.zoneL(lt.hand[natHand('L')])}</text>
+    <text class="lab" x="${H.cx}" y="${g.y + 16}" text-anchor="middle">${lt.zoneH(lt.hand[natHand('H')])}</text>
     <text class="lab edge" x="180" y="196" text-anchor="middle">${lt.zoneS}</text>
     <text class="sit" x="180" y="232" text-anchor="middle">${lt.sit}</text>
     <circle class="flash fl-L" cx="${L.cx}" cy="${L.cy}" r="${L.r + 18}" fill="url(#${id}-gL)"/>
@@ -1866,9 +1866,10 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     <circle class="cue cue-H" cx="${H.cx}" cy="${H.cy}" r="${H.r + 4}"/>
     <g class="cue cue-S">${[L, H].map(p => `<rect x="${p.x + 3}" y="${g.ey + 2}" width="${p.w - 6}" height="${g.eh - 5}" rx="7"/>`).join('')}</g>
     <circle class="cue cue-x" cx="${H.cx}" cy="${H.cy}" r="${H.r + 4}"/>
-    ${badge(L.cx - 0.71 * L.r, L.cy - 0.71 * L.r, 'L', 24)}${badge(H.cx - 0.71 * H.r, H.cy - 0.71 * H.r, 'H', 24)}${badge(L.x + 24, ey, 'S', 20)}${badge(H.x + 24, ey, 'S', 20)}
+    ${badge(L.cx - 0.71 * L.r, L.cy - 0.71 * L.r, 'L', 24)}${badge(H.cx - 0.71 * H.r, H.cy - 0.71 * H.r, 'H', 24)}${badge(L.x + 24, ey, 'S', 20)}${badge(H.x + 24, ey, 'S', 20)}${badge(H.cx + 0.71 * H.r, H.cy + 0.71 * H.r, 'x', 22)}
     <text class="cnt" data-c="L" x="${L.cx + 0.71 * L.r + 6}" y="${L.cy - 0.71 * L.r}"></text>
     <text class="cnt" data-c="H" x="${H.cx + 0.71 * H.r + 6}" y="${H.cy - 0.71 * H.r}"></text>
+    <text class="cnt" data-c="x" x="${H.cx + 0.71 * H.r + 22}" y="${H.cy + 0.71 * H.r + 5}"></text>
     <text class="cnt" data-c="S" x="${L.x + L.w - 10}" y="${ey + 5}" text-anchor="end"></text>`;
   }
   function renderDrums() { $$('.drum').forEach(s => { s.innerHTML = drumSVG(s); delete DRUM[s.id]; }); }
@@ -1928,7 +1929,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   function hitDrum(svg, ev, verdict) {
     if (!svg || !ev || !ev.tone || !svg.querySelector('.marks')) return;
     const t = ev.tone, st = drumState(svg), g = drumGeom(), v = ev.vec, rnd = Math.random;
-    if (t === 'L' || t === 'H' || t === 'S') flashZone(svg, t, strengthOf(ev));
+    if (t === 'L' || t === 'H' || t === 'S') flashZone(svg, t, strengthOf(ev)); else if (t === 'x') flashZone(svg, 'H', 0.35);
     st.n[t] = (st.n[t] || 0) + 1;
     const ct = svg.querySelector(`.cnt[data-c="${t}"]`); if (ct) ct.textContent = st.n[t] + '×';
     if (v) {
@@ -2406,7 +2407,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
       // free tempo: follow the pattern one note per hit
       const evs = R.events, want = evs.length ? evs[s.seq % evs.length].tone : null;
       const ok = !want || want === 'x' || want === ev.tone;
-      hitDrum(drum, ev, ok ? 'good' : 'bad'); if (!ok) warnZone(drum, want);
+      hitDrum(drum, want === 'x' && ok ? Object.assign({}, ev, { tone: 'x' }) : ev, ok ? 'good' : 'bad'); if (!ok) warnZone(drum, want);
       s.seq++; cueDrum(drum, evs.length ? evs[s.seq % evs.length].tone : null);
       $('#pLiveOff').textContent = SYL[ev.tone]; $('#pLiveOffL').textContent = TW(ev.tone); return;
     }
@@ -2418,7 +2419,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     const offMs = bd * P * 1000;
     const toneOk = best.tone === 'x' || best.tone === ev.tone;
     const good = Math.abs(offMs) <= 50 && toneOk;
-    hitDrum(drum, ev, !toneOk ? 'bad' : S.set.latencyMs == null ? 'good' : Math.abs(offMs) <= 25 ? 'good' : Math.abs(offMs) <= 50 ? 'ok' : 'bad');
+    hitDrum(drum, best.tone === 'x' ? Object.assign({}, ev, { tone: 'x' }) : ev, !toneOk ? 'bad' : S.set.latencyMs == null ? 'good' : Math.abs(offMs) <= 25 ? 'good' : Math.abs(offMs) <= 50 ? 'ok' : 'bad');
     if (!toneOk) warnZone(drum, best.tone);
     if (S.set.latencyMs != null) { $('#pLiveOff').textContent = (offMs > 0 ? '+' : '') + Math.round(offMs); $('#pLiveOffL').textContent = Math.abs(offMs) <= 25 ? 'ms · tight' : offMs < 0 ? 'ms early' : 'ms late'; }
     else { $('#pLiveOff').textContent = SYL[ev.tone]; $('#pLiveOffL').textContent = toneOk ? LT().right : LT().wanted(SYL[best.tone] || best.tone); }
@@ -2836,7 +2837,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     const clicks = []; for (let b = 0; b < beats; b++) clicks.push(0.15 + b * P);
     const mono = SY.render({ sr, events: perf.events, clicks, clickAmp: 0.05, duration: 0.15 + beats * P + 0.5, seed: 4 });
     PLAY = AU.play(mono, sr, () => { stopPlayback(); });
-    animateDrum($('#drumP'), perf.events.filter(e => !e.extra), PLAY.t0);
+    const pat = []; for (let l = 0; l < loops; l++) for (const e of R.events) pat.push({ t: 0.15 + (l * R.loopBeats + e.beat) * P, tone: e.tone, levelDb: e.tone === 'x' ? -30 : -12 });
+    animateDrum($('#drumP'), pat, PLAY.t0);
     if (btn) { btn.dataset.l = btn.dataset.l || btn.textContent; btn.classList.add('playbtn'); btn.textContent = '■ Stop'; }
   }
   $('#pListen').onclick = e => hearRhythm(curRaw(), curBpm(), e.currentTarget);
