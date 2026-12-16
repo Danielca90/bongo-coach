@@ -85,7 +85,7 @@ background-image:radial-gradient(120% 90% at 70% 20%,#3a291b 0,transparent 60%)}
 .cell.hitok{animation:hitok .35s}.cell.hitbad{animation:hitbad .35s}
 @keyframes hitok{0%{transform:scale(1.25);filter:brightness(1.5)}}
 @keyframes hitbad{0%{transform:translateY(-4px);box-shadow:0 0 0 3px #ff5a4a}}
-.grid.edit .cell{height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.grid.edit .cell{height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:700 13px/1 var(--body)}
 .grid.edit .cell.beat{box-shadow:inset 3px 0 0 var(--muted)}
 .grid.edit .cell.t-L{background:var(--L);color:#fff;border-color:transparent}
 .grid.edit .cell.t-H{background:var(--H);color:#fff;border-color:transparent}
@@ -244,7 +244,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 .keymap ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
 .keymap li{display:flex;gap:8px;align-items:flex-start}
 .keymap li b{color:#fff}
-.keymap i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--cond);font-style:normal;color:#fff;box-shadow:0 0 0 1.5px #fff}
+.keymap i{flex:none;min-width:38px;height:22px;padding:0 6px;border-radius:11px;display:grid;place-items:center;font:700 13px/1 var(--body);font-style:normal;color:#fff;box-shadow:0 0 0 1.5px #fff}
 .keymap .kL{background:#1d5fa0}.keymap .kH{background:#c4420c}.keymap .kS{background:#7d2fb6}.keymap .kx{background:#6e645a}
 .km-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:10px;font-size:13px;color:#cdbba5}
 .km-foot span{flex:1 1 220px}
@@ -310,6 +310,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 .lfoot{font-size:13px;color:light-dark(#5b6577,#a9b4c6);margin:14px 0 6px}
 .lact{margin-top:10px}
 @media(max-width:420px){.lg{gap:4px 4px}.lc{font-size:15px}.lc.dbl{font-size:12.5px}.lsp{padding:12px 10px}}
+
+.sec[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 </head>
 <body>
@@ -340,16 +342,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
             <div class="big"><span id="pLiveHits">0</span><small>hits</small></div>
             <div class="big"><span id="pLiveBeat">·</span><small id="pLiveBeatL">beat</small></div>
           </div>
-          <div class="keymap">
-            <ul>
-              <li><i class="kL">L</i><span><b>Low</b> · flat palm, middle of the big side</span></li>
-              <li><i class="kH">H</i><span><b>High</b> · flat palm, middle of the small side</span></li>
-              <li><i class="kS">S</i><span><b>Slap</b> · loose fingers snap on the front edge</span></li>
-              <li><i class="kx">x</i><span><b>Soft</b> · light fingertip touch, anywhere</span></li>
-            </ul>
-            <div class="km-foot"><span>Your box from above. The ring shows where the next note goes; each hit leaves a hand mark (green outline = right, red = wrong sound or off time).</span><button class="swap" data-swap aria-label="Swap the big and small sides">⇄ Swap sides</button></div>
-            <details class="km-how"><summary>How does it know where I hit?</summary><p>The phone can't see your hands. It hears which sound you made and puts a hand mark in the zone that makes that sound. Inside a zone, a brighter-than-usual hit is drawn nearer the edge, because the middle of a face gives the deepest sound. A slap goes on the side whose cavity it rings most. Those two are estimates, so read them as hints, not a camera. Teaching it your tones in Setup makes all of this more accurate.</p></details>
-          </div>
+          <div class="keymap" data-km="p"></div>
         </div>
       </div>
     </div>
@@ -381,16 +374,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
       <div class="hero-in free">
         <div class="drumwrap">
           <svg class="drum" id="drumF" viewBox="0 0 360 238" role="img" aria-label="Hit map: the bongo cajón seen from above, with a zone for each sound"></svg>
-          <div class="keymap">
-            <ul>
-              <li><i class="kL">L</i><span><b>Low</b> · flat palm, middle of the big side</span></li>
-              <li><i class="kH">H</i><span><b>High</b> · flat palm, middle of the small side</span></li>
-              <li><i class="kS">S</i><span><b>Slap</b> · loose fingers snap on the front edge</span></li>
-              <li><i class="kx">x</i><span><b>Soft</b> · light fingertip touch, anywhere</span></li>
-            </ul>
-            <div class="km-foot"><span>Your box from above. Each hit leaves a hand mark in its zone, and the numbers count your hits per sound.</span><button class="swap" data-swap aria-label="Swap the big and small sides">⇄ Swap sides</button></div>
-            <details class="km-how"><summary>How does it know where I hit?</summary><p>The phone can't see your hands. It hears which sound you made and puts a hand mark in the zone that makes that sound. Inside a zone, a brighter-than-usual hit is drawn nearer the edge, because the middle of a face gives the deepest sound. A slap goes on the side whose cavity it rings most. Those two are estimates, so read them as hints, not a camera. Teaching it your tones in Setup makes all of this more accurate.</p></details>
-          </div>
+          <div class="keymap" data-km="f"></div>
         </div>
         <div class="cad">
           <div class="cad-bpm"><span id="fBpm">—</span><small>BPM cadence</small></div>
@@ -420,7 +404,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   <section class="view" id="v-rhythms" data-view="rhythms" hidden>
     <div class="band">
       <h1>Target rhythms</h1>
-      <p class="hint">Tap a rhythm to practise it. Symbols: <b class="t-L">L</b> low cavity · <b class="t-H">H</b> high cavity · <b class="t-S">S</b> slap · <b class="t-x">x</b> any soft touch.</p>
+      <p class="hint">Tap a rhythm to practise it. Sounds: <b class="t-L">TUM</b> low (big side) · <b class="t-H">TA</b> high (small side) · <b class="t-S">PA</b> slap (front edge) · <b class="t-x">ti</b> soft touch.</p>
       <div class="rlist" id="rList"></div>
     </div>
     <div class="band editor" id="rEditor">
@@ -432,7 +416,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
         <label>Cells/beat <select id="edSpb"><option value="2">2 (8ths)</option><option value="3">3 (triplets)</option><option value="4" selected>4 (16ths)</option></select></label>
         <label>Bars <select id="edBars"><option>1</option><option>2</option><option>4</option></select></label>
       </div>
-      <p class="hint">Tap cells to cycle through rest → L → H → S → x.</p>
+      <p class="hint">Tap a cell to cycle: rest → TUM → TA → PA → ti.</p>
       <div class="grid edit" id="edGrid"></div>
       <div class="row">
         <button class="sec" id="edPlay">▶ Hear it</button>
@@ -444,7 +428,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
         <summary>Load or share a rhythm</summary>
         <div class="io-in">
           <label class="sec file">From a recording (transcribe)<input type="file" id="edFile" accept="audio/*,video/*"></label>
-          <label for="edText">Paste rhythm text or JSON</label>
+          <label for="edText">Paste rhythm text or JSON <small class="hint">(in text, L = TUM, H = TA, S = PA, x = ti, - = rest)</small></label>
           <textarea id="edText" rows="6" spellcheck="false" placeholder="name: Son clave 3-2&#10;bpm: 90&#10;beats: 4&#10;steps: 16&#10;pattern: H--H--H---H-H---"></textarea>
           <div class="row"><button class="sec" id="edImport">Load text</button><button class="sec" id="edCopy">Copy this rhythm</button></div>
           <p class="hint" id="edMsg"></p>
@@ -487,6 +471,11 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
         </ul>
       </div>
       <div class="card">
+        <h2>Idioma · Language</h2>
+        <p class="hint">Rhythm names, sounds, lessons and the drum picture.</p>
+        <div class="row"><button class="sec" data-setlang="es">Español</button><button class="sec" data-setlang="en">English</button></div>
+      </div>
+      <div class="card">
         <h2>Your data</h2>
         <p class="hint">Everything is stored only on this device.</p>
         <div class="row"><button class="sec" id="dataCopy">Copy backup</button><button class="sec" id="dataLoad">Restore backup</button><button class="sec danger" id="dataReset">Erase all</button></div>
@@ -510,7 +499,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 
 <div class="sheet" id="sheet" hidden><div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><h2 id="sheetTitle"></h2><div id="sheetBody"></div><div class="row"><button class="sec" id="sheetClose">Close</button></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<div class="relabel" id="relabel" hidden><span>This hit was:</span><button data-t="L" class="t-L">Low</button><button data-t="H" class="t-H">High</button><button data-t="S" class="t-S">Slap</button></div>
+<div class="relabel" id="relabel" hidden><span>This hit was:</span><button data-t="L" class="t-L">TUM</button><button data-t="H" class="t-H">TA</button><button data-t="S" class="t-S">PA</button></div>
 
 <script>
 /* Bongo Coach engine: onset detection, tone features/classification, tempo,
@@ -824,7 +813,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 
   /* ---------- Tone model ---------- */
   const TONES = ['L', 'H', 'S'];
-  const TONE_NAMES = { L: 'Low cavity', H: 'High cavity', S: 'Slap', x: 'Any' };
+  const TONE_NAMES = { L: 'TUM (low)', H: 'TA (high)', S: 'PA (slap)', x: 'ti (soft)' };
   // Physically motivated defaults for an uncalibrated two-cavity bongo cajón.
   const GENERIC = {
     means: {
@@ -1377,7 +1366,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     if (bad) tips.push({ k: 'step', text: `The note on ${stepLabel(R, bad.i)} comes ${Math.round(Math.abs(bad.meanDtMs))} ms ${bad.meanDtMs < 0 ? 'early' : 'late'} compared with the rest of your groove.` });
     if (r.toneChecked >= 4 && r.toneAcc < 0.85) {
       const wt = r.steps.filter(s => s.toneAcc != null && s.toneAcc < 0.7).map(s => TONE_NAMES[s.tone]);
-      tips.push({ k: 'tone', text: `Tones matched ${Math.round(r.toneAcc * 100)}% of the time${wt.length ? '. Check your ' + [...new Set(wt)].join(' and ').toLowerCase() + ' strokes' : ''}. If the app mislabels your sounds, recalibrate them in Setup.` });
+      tips.push({ k: 'tone', text: `Tones matched ${Math.round(r.toneAcc * 100)}% of the time${wt.length ? '. Check your ' + [...new Set(wt)].join(' and ') + ' strokes' : ''}. If the app mislabels your sounds, recalibrate them in Setup.` });
     }
     if (Math.abs(r.driftPct) > 3) tips.push({ k: 'drift', text: `Your tempo ${r.driftPct > 0 ? 'sped up' : 'slowed down'} by ${Math.abs(r.driftPct).toFixed(1)}% from start to finish.` });
     if (r.mode === 'metronome' && Math.abs(r.playedBpm / r.targetBpm - 1) > 0.03) tips.push({ k: 'tempo', text: `You averaged ${r.playedBpm.toFixed(0)} BPM against a target of ${r.targetBpm}.` });
@@ -1639,13 +1628,13 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   const LIB = [
+    { id: 'tropical', name: 'Continuous tropical groove (2 bars)', level: 3, bpm: 80, speeds: [65, 80, 110], beats: 4, steps: 16, pattern: 'L-x-H-x---L-H-xx' + 'H-x-L-H-xxL-H---', desc: 'Syncopation, double strokes and joining the two bars without adding time.' },
     { id: 'pulse', name: 'Steady pulse', level: 1, bpm: 70, beats: 4, steps: 16, pattern: 'L---L---L---L---', desc: 'Warm-up: low cavity on every beat. Lock in with the click.' },
     { id: 'eighths', name: 'Low–high eighths', level: 1, bpm: 80, beats: 4, steps: 16, pattern: 'L-H-L-H-L-H-L-H-', desc: 'Alternate the two cavities in even eighth notes.' },
     { id: 'rock', name: 'Rock beat', level: 1, bpm: 90, beats: 4, steps: 16, pattern: 'L---S---L-L-S---', desc: 'Bass on 1, 3 and the & of 3, slap on the backbeat (2 and 4).' },
     { id: 'ghost', name: 'Backbeat with ghost notes', level: 2, bpm: 88, beats: 4, steps: 16, pattern: 'L-x-S-x-L-x-S-x-', desc: 'Soft touches (x, any tone) between the bass and slap strokes.' },
     { id: 'paradiddle', name: 'Paradiddle tones', level: 2, bpm: 75, beats: 4, steps: 16, pattern: 'L-H-L-L-H-L-H-H-', desc: 'RLRR LRLL sticking turned into low/high tones.' },
     { id: 'callresp', name: 'Call and response (2 bars)', level: 2, bpm: 84, beats: 4, steps: 8, pattern: 'L-L-H-S-H-H-L---', desc: 'Bar 1 asks, bar 2 answers. Eighth-note grid.' },
-    { id: 'tropical', name: 'Continuous tropical groove (2 bars)', level: 3, bpm: 80, speeds: [65, 80, 110], beats: 4, steps: 16, pattern: 'L-x-H-x---L-H-xx' + 'H-x-L-H-xxL-H---', desc: 'Syncopation, double strokes and joining the two bars without adding time.' },
     { id: 'martillo', name: 'Martillo (simplified)', level: 2, bpm: 100, beats: 4, steps: 16, pattern: 'x-x-x-x-x-x-H-L-', desc: 'The classic bongó groove: light touches, then open high on 4 and open low on the & of 4.' },
     { id: 'son', name: 'Son cubano (classic martillo)', level: 2, bpm: 100, beats: 4, steps: 16, pattern: 'H-x-H-x-H-x-L-x-', desc: 'The traditional son bongó groove: strong-hand tones on the small side on 1, 2 and 3, the open low "PÓN" on 4, soft support-hand touches on every &.' },
     { id: 'son4', name: 'Son cubano with a repique (4 bars)', level: 3, bpm: 100, beats: 4, steps: 16, pattern: 'H-x-H-x-H-x-L-x-' + 'H-x-H-x-H-x-L-x-' + 'H-x-H-x-H-x-L-x-' + 'H-x-H-x-SHSHL-L-', desc: 'Three bars of martillo, then a short repique: slap-tone-slap-tone on beat 3 and two open lows to close the phrase.' },
@@ -1707,7 +1696,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     get(k, d) { try { const v = localStorage.getItem('bc1.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('bc1.' + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
   };
-  const DEF = { sensitivity: 0.7, latencyMs: null, metro: 'countin', countIn: 1, bars: 4, volume: 0.7, rid: 'rock', bpm: {}, lowSide: 'left', lang: 'es' };
+  const DEF = { sensitivity: 0.7, latencyMs: null, metro: 'countin', countIn: 1, bars: 4, volume: 0.7, rid: 'tropical', bpm: {}, lowSide: 'left', lang: 'es' };
   const S = {
     set: Object.assign({}, DEF, store.get('settings', {})),
     custom: store.get('rhythms', []).filter(r => r && r.id && r.pattern),
@@ -1715,7 +1704,73 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     tones: new E.ToneModel(store.get('tones', null))
   };
   const saveSet = () => store.set('settings', S.set);
+  // one time: open on the user's own practice-sheet rhythm (added in 1.5)
+  if (!store.get('settings', {}).seenTropical) { S.set.seenTropical = true; S.set.rid = 'tropical'; saveSet(); }
   const saveTones = () => store.set('tones', S.tones.toJSON());
+
+  /* ---------- sound names: one name per sound everywhere (TUM, TA, PA, ti) ---------- */
+  const SYL = { L: 'TUM', H: 'TA', S: 'PA', x: 'ti' };
+  const LTXT = {
+    es: {
+      zoneL: 'TUM · LADO GRANDE', zoneH: 'TA · LADO CHICO', zoneS: '▼ PA · BORDE DE ENFRENTE (SLAP) ▼', sit: '▲ aquí te sientas',
+      word: { L: 'grave', H: 'agudo', S: 'slap', x: 'suave' }, right: 'bien', wanted: x => `tocaba ${x}`,
+      km: [['TUM', 'Grave', 'palma plana en el centro del lado grande'], ['TA', 'Agudo', 'palma en el centro del lado chico'], ['PA', 'Slap', 'dedos sueltos en el borde de enfrente'], ['ti', 'Suave', 'toque ligero de dedos en el lado chico']],
+      kmP: 'Tu cajón visto desde arriba. El anillo marca dónde va el próximo golpe; cada golpe deja una mano (borde verde = bien, rojo = sonido equivocado o fuera de tiempo).',
+      kmF: 'Cada golpe deja una mano en su zona, y los números cuentan tus golpes por sonido.',
+      swap: '⇄ Cambiar lados', swapAria: 'Cambiar de lado el lado grande y el chico', swapped: s => `El lado grande (TUM) ahora está a tu ${s === 'right' ? 'derecha' : 'izquierda'}`,
+      how: '¿Cómo sabe dónde toco?',
+      howTxt: 'El teléfono no ve tus manos: oye qué sonido hiciste y pone una mano en la zona de ese sonido. Dentro de la zona, un golpe más brillante de lo normal se dibuja más cerca del borde, porque el centro da el sonido más grave. Un PA se pone en el lado cuya caja resuena más. Esas dos cosas son estimaciones: tómalas como pistas, no como una cámara. Enseñarle tus sonidos en Setup lo hace todo más preciso.',
+      langName: 'Español',
+      and: 'y', a: 'a', rest: 'Pausa', bar: 'COMPÁS', bars: 'COMPASES', hand: { I: 'I', D: 'D' }, handName: { I: 'izquierda', D: 'derecha' },
+      kicker: 'BONGÓ CAJÓN / NIVEL', open: 'Ver lección', lesson: 'Lección', practise: 'Practicar este ritmo', hear: '▶ Escuchar', other: 'English',
+      s1: 'GOLPES Y MANOS', s2: 'SECUENCIA COMPLETA', s3: 'PRACTICA LA UNIÓN', s4: 'VELOCIDAD DE PRÁCTICA',
+      low: 'Grave', high: 'Agudo', edge: 'Borde',
+      legL: h => `Grave marcado (${h})`, legH: h => `Agudo fuerte (${h})`, legS: h => `Slap en el borde de enfrente (${h})`, legx: h => `Agudo suave (${h})`,
+      legDblSoft: h => `Dos golpes suaves (${h})`, legDbl: h => `Dos golpes rápidos (${h})`,
+      cell: { 1: 'Cada casilla = un pulso', 2: 'Cada casilla = medio pulso', 3: 'Cada casilla = un tercio de pulso (tresillo)' },
+      dblNote: 'dos sílabas juntas = dos golpes de ¼ de pulso',
+      back: n => n > 1 ? `Al terminar el compás ${n}, vuelve al 1 sin añadir tiempo` : 'Al terminar el compás, vuelve al 1 sin añadir tiempo',
+      join: n => `Final del compás ${n} → Inicio del compás 1`,
+      silence: (d, h, s) => `El silencio final dura ${d}. Prepara la ${h} para el ${s}.`,
+      noSilence: (s1, h1, s2, h2) => `Sin pausa: del ${s1} (${h1}) pasas directo al ${s2} del 1 con la ${h2}.`,
+      dur: b => ({ 0.5: 'medio pulso', 1: 'un pulso', 1.5: 'pulso y medio', 2: 'dos pulsos' })[b] || (Math.abs(b - 1 / 3) < 0.01 ? 'un tercio de pulso' : Math.abs(b - 2 / 3) < 0.01 ? 'dos tercios de pulso' : `${+b.toFixed(2)} pulsos`),
+      speeds: ['Aprende la unión', 'Mantén el pulso', 'Toca sin detenerte'],
+      foot: (c, I, D) => `Cuenta «${c}» en cada compás. ${I} = izquierda; ${D} = derecha. Las manos siguen tu cajón: el TUM va con la mano del lado grande (si lo tienes al revés, usa «⇄ Swap sides»).`
+    },
+    en: {
+      zoneL: 'TUM · BIG SIDE', zoneH: 'TA · SMALL SIDE', zoneS: '▼ PA · FRONT EDGE (SLAP) ▼', sit: '▲ you sit here',
+      word: { L: 'low', H: 'high', S: 'slap', x: 'soft' }, right: 'right sound', wanted: x => `wanted ${x}`,
+      km: [['TUM', 'Low', 'flat palm, middle of the big side'], ['TA', 'High', 'palm, middle of the small side'], ['PA', 'Slap', 'loose fingers snap on the front edge'], ['ti', 'Soft', 'light fingertip touch on the small side']],
+      kmP: 'Your box from above. The ring shows where the next stroke goes; each hit leaves a hand mark (green outline = right, red = wrong sound or off time).',
+      kmF: 'Each hit leaves a hand mark in its zone, and the numbers count your hits per sound.',
+      swap: '⇄ Swap sides', swapAria: 'Swap the big and small sides', swapped: s => `Big side (TUM) is now on your ${s === 'right' ? 'right' : 'left'}`,
+      how: 'How does it know where I hit?',
+      howTxt: "The phone can't see your hands: it hears which sound you made and puts a hand mark in the zone that makes that sound. Inside a zone, a brighter-than-usual hit is drawn nearer the edge, because the middle of a face gives the deepest sound. A PA goes on the side whose cavity it rings most. Those two are estimates, so read them as hints, not a camera. Teaching it your sounds in Setup makes all of this more accurate.",
+      langName: 'English',
+      and: '&', a: 'a', rest: 'Rest', bar: 'BAR', bars: 'BARS', hand: { I: 'L', D: 'R' }, handName: { I: 'left', D: 'right' },
+      kicker: 'BONGO CAJÓN / LEVEL', open: 'Open lesson', lesson: 'Lesson', practise: 'Practise this rhythm', hear: '▶ Listen', other: 'Español',
+      s1: 'STROKES AND HANDS', s2: 'FULL SEQUENCE', s3: 'PRACTISE THE JOIN', s4: 'PRACTICE SPEEDS',
+      low: 'Low', high: 'High', edge: 'Edge',
+      legL: h => `Low, marked (${h})`, legH: h => `High, strong (${h})`, legS: h => `Slap on the front edge (${h})`, legx: h => `High, soft (${h})`,
+      legDblSoft: h => `Two soft strokes (${h})`, legDbl: h => `Two quick strokes (${h})`,
+      cell: { 1: 'Each box = one beat', 2: 'Each box = half a beat', 3: 'Each box = a third of a beat (triplet)' },
+      dblNote: 'two syllables together = two strokes of ¼ beat',
+      back: n => n > 1 ? `After bar ${n}, go straight back to 1 without adding time` : 'At the end of the bar, go straight back to 1 without adding time',
+      join: n => `End of bar ${n} → start of bar 1`,
+      silence: (d, h, s) => `The final rest lasts ${d}. Get your ${h} hand ready for the ${s}.`,
+      noSilence: (s1, h1, s2, h2) => `No rest: from the ${s1} (${h1}) go straight to the ${s2} on 1 with the ${h2} hand.`,
+      dur: b => ({ 0.5: 'half a beat', 1: 'one beat', 1.5: 'a beat and a half', 2: 'two beats' })[b] || (Math.abs(b - 1 / 3) < 0.01 ? 'a third of a beat' : Math.abs(b - 2 / 3) < 0.01 ? 'two thirds of a beat' : `${+b.toFixed(2)} beats`),
+      speeds: ['Learn the join', 'Hold the pulse', 'Play without stopping'],
+      foot: (c, I, D) => `Count “${c}” in every bar. ${I} = left; ${D} = right. Hands follow your box: TUM goes with the hand on the big side (if yours is the other way round, use “⇄ Swap sides”).`
+    }
+  };
+  const lang = () => (S.set.lang === 'en' ? 'en' : 'es');
+  const LT = () => LTXT[lang()];
+  const rName = r => (lang() === 'es' && r.es ? r.es.name : r.name);
+  const rDesc = r => (lang() === 'es' && r.es ? r.es.desc : r.desc) || '';
+  const natHand = t => ((t === 'L') === (S.set.lowSide !== 'right') ? 'I' : 'D');
+  const TW = t => LT().word[t] || '';
+  const TN = t => (SYL[t] ? `${SYL[t]} (${TW(t)})` : t);   // e.g. "TUM (grave)"
 
   /* ---------- rhythms ---------- */
   const allRhythms = () => LIB.concat(S.custom);
@@ -1781,7 +1836,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     const cols = ['#f3d9ad', '#c99556', '#ecc995', '#b98249', '#f0d3a2'];
     for (let i = 0; i < 5; i++) ply += `<rect x="10" y="${200 + i * 2.4}" width="340" height="2.4" fill="${cols[i]}"/>`;
     const pad = p => `<rect x="${p.x}" y="${g.y}" width="${p.w}" height="${g.h}" rx="9"/>`;
-    const badge = (x, y, t, r) => `<g class="badge"><circle cx="${x}" cy="${y}" r="${r}" fill="${INK[t]}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + r * 0.42}" text-anchor="middle" style="font-size:${r * 1.25}px">${t}</text></g>`;
+    const badge = (x, y, t, h) => { const w = SYL[t].length * h * 0.42 + h * 0.75; return `<g class="badge"><rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" fill="${INK[t]}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y + h * 0.27}" text-anchor="middle" style="font-size:${h * 0.62}px">${SYL[t]}</text></g>`; };
+    const lt = LT();
     const zone = (p, t) => `<circle cx="${p.cx}" cy="${p.cy}" r="${p.r}" fill="${INK[t]}" fill-opacity=".14" stroke="${INK[t]}" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="5 4"/>`;
     const ey = g.ey + g.eh / 2;
     return `<defs>
@@ -1798,10 +1854,10 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     <g fill="url(#${id}-pad)" stroke="#a87440" stroke-opacity=".5">${pad(L)}${pad(H)}</g>
     <g clip-path="url(#${id}-pads)"><rect x="10" y="${g.ey}" width="340" height="${g.eh}" fill="#7d2fb6" opacity=".16"/><path d="M10 ${g.ey}H350" stroke="#7d2fb6" stroke-width="1.5" stroke-dasharray="5 4" opacity=".7"/></g>
     ${zone(L, 'L')}${zone(H, 'H')}
-    <text class="lab" x="${L.cx}" y="${g.y + 16}" text-anchor="middle">LOW · BIG SIDE</text>
-    <text class="lab" x="${H.cx}" y="${g.y + 16}" text-anchor="middle">HIGH · SMALL SIDE</text>
-    <text class="lab edge" x="180" y="196" text-anchor="middle">▼ FRONT EDGE · SLAP ZONE ▼</text>
-    <text class="sit" x="180" y="232" text-anchor="middle">▲ you sit here</text>
+    <text class="lab" x="${L.cx}" y="${g.y + 16}" text-anchor="middle">${lt.zoneL}</text>
+    <text class="lab" x="${H.cx}" y="${g.y + 16}" text-anchor="middle">${lt.zoneH}</text>
+    <text class="lab edge" x="180" y="196" text-anchor="middle">${lt.zoneS}</text>
+    <text class="sit" x="180" y="232" text-anchor="middle">${lt.sit}</text>
     <circle class="flash fl-L" cx="${L.cx}" cy="${L.cy}" r="${L.r + 18}" fill="url(#${id}-gL)"/>
     <circle class="flash fl-H" cx="${H.cx}" cy="${H.cy}" r="${H.r + 16}" fill="url(#${id}-gH)"/>
     <g class="flash fl-S" clip-path="url(#${id}-pads)"><rect x="10" y="${g.ey}" width="340" height="${g.eh}" fill="#c99bff" opacity=".9"/></g>
@@ -1809,10 +1865,10 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     <circle class="cue cue-L" cx="${L.cx}" cy="${L.cy}" r="${L.r + 4}"/>
     <circle class="cue cue-H" cx="${H.cx}" cy="${H.cy}" r="${H.r + 4}"/>
     <g class="cue cue-S">${[L, H].map(p => `<rect x="${p.x + 3}" y="${g.ey + 2}" width="${p.w - 6}" height="${g.eh - 5}" rx="7"/>`).join('')}</g>
-    <g class="cue cue-x">${[L, H].map(p => `<circle cx="${p.cx}" cy="${p.cy}" r="${p.r + 4}"/>`).join('')}</g>
-    ${badge(L.cx - 0.71 * L.r, L.cy - 0.71 * L.r, 'L', 13)}${badge(H.cx - 0.71 * H.r, H.cy - 0.71 * H.r, 'H', 13)}${badge(L.x + 18, ey, 'S', 10)}${badge(H.x + 18, ey, 'S', 10)}
-    <text class="cnt" data-c="L" x="${L.cx + 0.71 * L.r + 9}" y="${L.cy - 0.71 * L.r}"></text>
-    <text class="cnt" data-c="H" x="${H.cx + 0.71 * H.r + 9}" y="${H.cy - 0.71 * H.r}"></text>
+    <circle class="cue cue-x" cx="${H.cx}" cy="${H.cy}" r="${H.r + 4}"/>
+    ${badge(L.cx - 0.71 * L.r, L.cy - 0.71 * L.r, 'L', 24)}${badge(H.cx - 0.71 * H.r, H.cy - 0.71 * H.r, 'H', 24)}${badge(L.x + 24, ey, 'S', 20)}${badge(H.x + 24, ey, 'S', 20)}
+    <text class="cnt" data-c="L" x="${L.cx + 0.71 * L.r + 6}" y="${L.cy - 0.71 * L.r}"></text>
+    <text class="cnt" data-c="H" x="${H.cx + 0.71 * H.r + 6}" y="${H.cy - 0.71 * H.r}"></text>
     <text class="cnt" data-c="S" x="${L.x + L.w - 10}" y="${ey + 5}" text-anchor="end"></text>`;
   }
   function renderDrums() { $$('.drum').forEach(s => { s.innerHTML = drumSVG(s); delete DRUM[s.id]; }); }
@@ -1885,8 +1941,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
       const d = clamp(0.3 + 0.36 * z + 0.16 * (rnd() - 0.5), 0, 1.1) * Z.r, a = Math.PI * (0.5 + (rnd() - 0.5) * 0.9);
       x = Z.cx + d * Math.cos(a); y = Z.cy + d * Math.sin(a); side = t; st.last = t;
     } else {
-      side = sideOf(st, v); const Z = g[side];
-      if (t === 'S') { x = Z.x + 44 + rnd() * (Z.w - 70); y = g.ey + g.eh / 2 + (rnd() - 0.5) * 8; }
+      side = t === 'x' ? 'H' : sideOf(st, v); const Z = g[side];
+      if (t === 'S') { x = Z.x + 52 + rnd() * (Z.w - 76); y = g.ey + g.eh / 2 + (rnd() - 0.5) * 8; }
       else { const a = rnd() * 2 * Math.PI; x = Z.cx + 0.62 * Z.r * Math.cos(a); y = Z.cy + 0.62 * Z.r * Math.sin(a); }
     }
     const th = g[side].cx < 180 ? 1 : -1;
@@ -1918,10 +1974,19 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     requestAnimationFrame(step);
   }
   renderDrums();
+  function renderKeymaps() {
+    const t = LT();
+    $$('[data-km]').forEach(el => {
+      el.innerHTML = `<ul>${t.km.map(([s, w, d], j) => `<li><i class="k${'LHSx'[j]}">${s}</i><span><b>${w}</b> · ${d}</span></li>`).join('')}</ul>
+        <div class="km-foot"><span>${el.dataset.km === 'p' ? t.kmP : t.kmF}</span><button class="swap" data-swap aria-label="${t.swapAria}">${t.swap}</button></div>
+        <details class="km-how"><summary>${t.how}</summary><p>${t.howTxt}</p></details>`;
+    });
+  }
+  renderKeymaps();
   document.addEventListener('click', e => {
     if (!e.target.closest('[data-swap]')) return;
     S.set.lowSide = S.set.lowSide === 'right' ? 'left' : 'right'; saveSet(); renderDrums();
-    toast(`Big (low) side is now on your ${S.set.lowSide === 'right' ? 'right' : 'left'}`);
+    toast(LT().swapped(S.set.lowSide)); renderKeymaps(); if ($('#sheet .sheet-in').classList.contains('lesson') && !$('#sheet').hidden && LESSON) openLesson(LESSON); renderPractice();
   });
 
   /* ---------- pattern grids ---------- */
@@ -1936,7 +2001,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
         for (let s = r0; s < r0 + split; s++) {
           const i = b * steps + s, ch = pat[i] || '-', t = toneOf(ch);
           const cls = `cell${s % spb === 0 ? ' beat' : ''}${t ? ' t-' + t : ''}`;
-          if (mode === 'edit') h += `<button class="${cls}" data-i="${i}" aria-label="Bar ${b + 1} step ${s + 1}: ${t ? E.TONE_NAMES[t] : 'rest'}">${t || ''}</button>`;
+          if (mode === 'edit') h += `<button class="${cls}" data-i="${i}" aria-label="Bar ${b + 1} step ${s + 1}: ${t ? TN(t) : 'rest'}">${t ? SYL[t] : ''}</button>`;
           else h += `<div class="${cls}" data-i="${i}">${mode === 'mini' ? '' : (t || '')}</div>`;
         }
         h += '</div>';
@@ -2097,48 +2162,6 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   // Hands follow the box: the hand on the big side plays TUM, the other hand
   // plays TA, PA and ti; two same-hand strokes in one cell start with the other
   // hand (ti-ti = I-D), as on a printed practice sheet.
-  const SYL = { L: 'TUM', H: 'TA', S: 'PA', x: 'ti' };
-  const LTXT = {
-    es: {
-      and: 'y', a: 'a', rest: 'Pausa', bar: 'COMPÁS', bars: 'COMPASES', hand: { I: 'I', D: 'D' }, handName: { I: 'izquierda', D: 'derecha' },
-      kicker: 'BONGÓ CAJÓN / NIVEL', open: 'Ver lección', lesson: 'Lección', practise: 'Practicar este ritmo', hear: '▶ Escuchar', other: 'English',
-      s1: 'GOLPES Y MANOS', s2: 'SECUENCIA COMPLETA', s3: 'PRACTICA LA UNIÓN', s4: 'VELOCIDAD DE PRÁCTICA',
-      low: 'Grave', high: 'Agudo', edge: 'Borde',
-      legL: h => `Grave marcado (${h})`, legH: h => `Agudo fuerte (${h})`, legS: h => `Slap en el borde de enfrente (${h})`, legx: h => `Agudo suave (${h})`,
-      legDblSoft: h => `Dos golpes suaves (${h})`, legDbl: h => `Dos golpes rápidos (${h})`,
-      cell: { 1: 'Cada casilla = un pulso', 2: 'Cada casilla = medio pulso', 3: 'Cada casilla = un tercio de pulso (tresillo)' },
-      dblNote: 'dos sílabas juntas = dos golpes de ¼ de pulso',
-      back: n => n > 1 ? `Al terminar el compás ${n}, vuelve al 1 sin añadir tiempo` : 'Al terminar el compás, vuelve al 1 sin añadir tiempo',
-      join: n => `Final del compás ${n} → Inicio del compás 1`,
-      silence: (d, h, s) => `El silencio final dura ${d}. Prepara la ${h} para el ${s}.`,
-      noSilence: (s1, h1, s2, h2) => `Sin pausa: del ${s1} (${h1}) pasas directo al ${s2} del 1 con la ${h2}.`,
-      dur: b => ({ 0.5: 'medio pulso', 1: 'un pulso', 1.5: 'pulso y medio', 2: 'dos pulsos' })[b] || (Math.abs(b - 1 / 3) < 0.01 ? 'un tercio de pulso' : Math.abs(b - 2 / 3) < 0.01 ? 'dos tercios de pulso' : `${+b.toFixed(2)} pulsos`),
-      speeds: ['Aprende la unión', 'Mantén el pulso', 'Toca sin detenerte'],
-      foot: (c, I, D) => `Cuenta «${c}» en cada compás. ${I} = izquierda; ${D} = derecha. Las manos siguen tu cajón: el TUM va con la mano del lado grande (si lo tienes al revés, usa «⇄ Swap sides»).`
-    },
-    en: {
-      and: '&', a: 'a', rest: 'Rest', bar: 'BAR', bars: 'BARS', hand: { I: 'L', D: 'R' }, handName: { I: 'left', D: 'right' },
-      kicker: 'BONGO CAJÓN / LEVEL', open: 'Open lesson', lesson: 'Lesson', practise: 'Practise this rhythm', hear: '▶ Listen', other: 'Español',
-      s1: 'STROKES AND HANDS', s2: 'FULL SEQUENCE', s3: 'PRACTISE THE JOIN', s4: 'PRACTICE SPEEDS',
-      low: 'Low', high: 'High', edge: 'Edge',
-      legL: h => `Low, marked (${h})`, legH: h => `High, strong (${h})`, legS: h => `Slap on the front edge (${h})`, legx: h => `High, soft (${h})`,
-      legDblSoft: h => `Two soft strokes (${h})`, legDbl: h => `Two quick strokes (${h})`,
-      cell: { 1: 'Each box = one beat', 2: 'Each box = half a beat', 3: 'Each box = a third of a beat (triplet)' },
-      dblNote: 'two syllables together = two strokes of ¼ beat',
-      back: n => n > 1 ? `After bar ${n}, go straight back to 1 without adding time` : 'At the end of the bar, go straight back to 1 without adding time',
-      join: n => `End of bar ${n} → start of bar 1`,
-      silence: (d, h, s) => `The final rest lasts ${d}. Get your ${h} hand ready for the ${s}.`,
-      noSilence: (s1, h1, s2, h2) => `No rest: from the ${s1} (${h1}) go straight to the ${s2} on 1 with the ${h2} hand.`,
-      dur: b => ({ 0.5: 'half a beat', 1: 'one beat', 1.5: 'a beat and a half', 2: 'two beats' })[b] || (Math.abs(b - 1 / 3) < 0.01 ? 'a third of a beat' : Math.abs(b - 2 / 3) < 0.01 ? 'two thirds of a beat' : `${+b.toFixed(2)} beats`),
-      speeds: ['Learn the join', 'Hold the pulse', 'Play without stopping'],
-      foot: (c, I, D) => `Count “${c}” in every bar. ${I} = left; ${D} = right. Hands follow your box: TUM goes with the hand on the big side (if yours is the other way round, use “⇄ Swap sides”).`
-    }
-  };
-  const lang = () => (S.set.lang === 'en' ? 'en' : 'es');
-  const LT = () => LTXT[lang()];
-  const rName = r => (lang() === 'es' && r.es ? r.es.name : r.name);
-  const rDesc = r => (lang() === 'es' && r.es ? r.es.desc : r.desc) || '';
-  const natHand = t => ((t === 'L') === (S.set.lowSide !== 'right') ? 'I' : 'D');
 
   function lessonModel(raw) {
     const R = E.parseRhythm(raw), pat = R.pattern, steps = R.steps, spb = steps / R.beats;
@@ -2247,6 +2270,12 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
       </div></article>`;
   }
   let LESSON = null;
+  function setLang(l) {
+    S.set.lang = l; saveSet();
+    renderDrums(); renderKeymaps(); renderPractice(); renderRhythmList(); renderCalib();
+    $$('[data-setlang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setlang === lang())));
+  }
+  $$('[data-setlang]').forEach(b => { b.onclick = () => setLang(b.dataset.setlang); b.setAttribute('aria-pressed', String(b.dataset.setlang === lang())); });
   function openLesson(id) {
     const raw = findR(id); LESSON = raw.id;
     sheet(rName(raw), lessonHTML(raw), 'lesson');
@@ -2263,8 +2292,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     } else if (b.dataset.lhear != null) {
       hearRhythm(raw, S.set.bpm[raw.id] || raw.bpm, b);
     } else if (b.dataset.llang != null) {
-      S.set.lang = lang() === 'es' ? 'en' : 'es'; saveSet();
-      openLesson(raw.id); renderPractice(); renderRhythmList();
+      setLang(lang() === 'es' ? 'en' : 'es'); openLesson(raw.id);
     }
   });
 
@@ -2380,7 +2408,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
       const ok = !want || want === 'x' || want === ev.tone;
       hitDrum(drum, ev, ok ? 'good' : 'bad'); if (!ok) warnZone(drum, want);
       s.seq++; cueDrum(drum, evs.length ? evs[s.seq % evs.length].tone : null);
-      $('#pLiveOff').textContent = ev.tone; $('#pLiveOffL').textContent = E.TONE_NAMES[ev.tone].toLowerCase(); return;
+      $('#pLiveOff').textContent = SYL[ev.tone]; $('#pLiveOffL').textContent = TW(ev.tone); return;
     }
     // nearest target note for live feedback
     const b = (t - s.t0) / P, lp = ((b % R.loopBeats) + R.loopBeats) % R.loopBeats;
@@ -2393,7 +2421,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     hitDrum(drum, ev, !toneOk ? 'bad' : S.set.latencyMs == null ? 'good' : Math.abs(offMs) <= 25 ? 'good' : Math.abs(offMs) <= 50 ? 'ok' : 'bad');
     if (!toneOk) warnZone(drum, best.tone);
     if (S.set.latencyMs != null) { $('#pLiveOff').textContent = (offMs > 0 ? '+' : '') + Math.round(offMs); $('#pLiveOffL').textContent = Math.abs(offMs) <= 25 ? 'ms · tight' : offMs < 0 ? 'ms early' : 'ms late'; }
-    else { $('#pLiveOff').textContent = ev.tone; $('#pLiveOffL').textContent = toneOk ? 'right tone' : 'wanted ' + best.tone; }
+    else { $('#pLiveOff').textContent = SYL[ev.tone]; $('#pLiveOffL').textContent = toneOk ? LT().right : LT().wanted(SYL[best.tone] || best.tone); }
     const cell = $('#pGrid').querySelector(`[data-steps~="${best.i}"]`);
     if (cell) { cell.classList.remove('hitok', 'hitbad'); void cell.offsetWidth; cell.classList.add(good ? 'hitok' : 'hitbad'); }
   }
@@ -2483,7 +2511,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
       const lab = E.stepLabel(R, st.i).replace('bar ', 'b').replace(' · ', '·');
       const hit = st.n ? Math.round(st.hitRate * 100) : 0;
       const v = !st.hitRate ? 'missed' : (d > 0 ? '+' : '') + Math.round(d);
-      return `<div class="st" style="opacity:${0.4 + 0.6 * st.hitRate}" title="${esc(lab)}: ${Math.round(d)} ms, hit ${hit}% of the time"><div class="up">${d > 0 ? `<em style="height:${h}px"></em>` : ''}</div><div class="dn">${d < 0 ? `<em style="height:${h}px"></em>` : ''}</div><span class="v${st.hitRate ? '' : ' miss'}">${v}</span><b class="t-${st.tone}">${st.tone}</b><span>${esc(lab)}</span></div>`;
+      return `<div class="st" style="opacity:${0.4 + 0.6 * st.hitRate}" title="${esc(lab)}: ${Math.round(d)} ms, hit ${hit}% of the time"><div class="up">${d > 0 ? `<em style="height:${h}px"></em>` : ''}</div><div class="dn">${d < 0 ? `<em style="height:${h}px"></em>` : ''}</div><span class="v${st.hitRate ? '' : ' miss'}">${v}</span><b class="t-${st.tone}">${SYL[st.tone] || st.tone}</b><span>${esc(lab)}</span></div>`;
     }).join('');
   }
   function summaryText(r, raw) {
@@ -2517,7 +2545,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
       if (isBar) { g.fillStyle = col.muted; g.fillText(String(Math.floor(b / R.beats) + 1), x + 4, 10); }
     }
     g.fillStyle = col.muted;
-    for (const [t, y] of Object.entries(lanes)) g.fillText(t, 4, y - 9);
+    for (const [t, y] of Object.entries(lanes)) g.fillText(SYL[t], 4, y - 9);
     const matchedTarget = new Map(res.pairs.map(([i, j], k) => [i, { j, dt: res.dts[k] }]));
     const matchedHit = new Map(res.pairs.map(([i, j]) => [j, i]));
     // targets
@@ -2572,7 +2600,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
       const res = E.compare(L.hits, L.R, L.opts);
       if (L.source !== 'demo' && S.history.length && S.history[0].ts === L.ts) S.history.shift();
       showResults(Object.assign({}, L, { res }));
-      toast(L.source === 'demo' ? `Marked as ${E.TONE_NAMES[t]}` : `Learned: that sound is ${E.TONE_NAMES[t]}`);
+      toast(L.source === 'demo' ? `Marked as ${TN(t)}` : `Learned: that sound is ${TN(t)}`);
     };
   });
   document.addEventListener('click', e => { const pop = $('#relabel'); if (!pop.hidden && !pop.contains(e.target) && e.target.id !== 'tl') pop.hidden = true; });
@@ -2658,7 +2686,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     });
   }
   function renderToneCards(hits) {
-    $('#fTones').innerHTML = toneStats(hits).map(s => `<div class="tone ${s.t}"><b>${s.n}</b><small>${E.TONE_NAMES[s.t]}</small>${s.n ? `<small>${Math.round(s.consistency * 100)}% consistent</small>` : '<small>&nbsp;</small>'}</div>`).join('');
+    $('#fTones').innerHTML = toneStats(hits).map(s => `<div class="tone ${s.t}"><b>${s.n}</b><small>${TN(s.t)}</small>${s.n ? `<small>${Math.round(s.consistency * 100)}% consistent</small>` : '<small>&nbsp;</small>'}</div>`).join('');
   }
   function drawStrip(hits, now) {
     const cv = $('#fStrip'), W = cv.clientWidth, H = 70, dpr = window.devicePixelRatio || 1;
@@ -2702,7 +2730,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
         <div class="stat"><b>${(60 / c.tatum || 0).toFixed(0)}</b><small>notes per minute on the grid you used${c.strays ? ` · ${c.strays} stray hit${c.strays > 1 ? 's' : ''} off the grid` : ''}</small></div>
       </div>
       <h2>Tones</h2>
-      <div class="stats">${ts.map(s => `<div class="stat"><b class="t-${s.t}">${s.n}</b><small>${E.TONE_NAMES[s.t]}${s.n ? ` · ${Math.round(s.meanDb)} dB avg, ±${s.sdDb.toFixed(1)} dB · ${Math.round(s.consistency * 100)}% consistent${s.t !== 'S' ? ` · cavity ≈${s.cavityHz} Hz` : ''}` : ''}</small></div>`).join('')}</div>
+      <div class="stats">${ts.map(s => `<div class="stat"><b class="t-${s.t}">${s.n}</b><small>${TN(s.t)}${s.n ? ` · ${Math.round(s.meanDb)} dB avg, ±${s.sdDb.toFixed(1)} dB · ${Math.round(s.consistency * 100)}% consistent${s.t !== 'S' ? ` · cavity ≈${s.cavityHz} Hz` : ''}` : ''}</small></div>`).join('')}</div>
       <ul class="tipl">${freeTips(c, ts).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <div class="acts"><button class="go small" id="fSave">Save as a target rhythm</button><button class="sec" id="fCopy">Copy summary</button></div>`;
     el.hidden = false;
@@ -2715,9 +2743,9 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     if (c.steadiness < 0.7) out.push(`Your pulse wobbles (±${Math.round(c.jitterMs)} ms). Try the Steady pulse rhythm with the click on.`);
     if (Math.abs(c.driftPct) > 3) out.push(`You ${c.driftPct > 0 ? 'sped up' : 'slowed down'} ${Math.abs(c.driftPct).toFixed(1)}% over the session. Keep an eye on the BPM number while you play.`);
     const loud = ts.filter(s => s.n >= 3);
-    if (loud.length >= 2) { const hi = loud.reduce((a, b) => a.meanDb > b.meanDb ? a : b), lo = loud.reduce((a, b) => a.meanDb < b.meanDb ? a : b); if (hi.meanDb - lo.meanDb > 8) out.push(`Your ${E.TONE_NAMES[lo.t].toLowerCase()} strokes are ${Math.round(hi.meanDb - lo.meanDb)} dB quieter than your ${E.TONE_NAMES[hi.t].toLowerCase()} strokes. Balance them unless the groove calls for it.`); }
+    if (loud.length >= 2) { const hi = loud.reduce((a, b) => a.meanDb > b.meanDb ? a : b), lo = loud.reduce((a, b) => a.meanDb < b.meanDb ? a : b); if (hi.meanDb - lo.meanDb > 8) out.push(`Your ${TN(lo.t)} strokes are ${Math.round(hi.meanDb - lo.meanDb)} dB quieter than your ${TN(hi.t)} strokes. Balance them unless the groove calls for it.`); }
     const unsteady = loud.filter(s => s.sdDb > 5);
-    if (unsteady.length) out.push(`Volume varies a lot on ${unsteady.map(s => E.TONE_NAMES[s.t].toLowerCase()).join(' and ')} (±${Math.round(unsteady[0].sdDb)} dB). Aim for even strokes.`);
+    if (unsteady.length) out.push(`Volume varies a lot on ${unsteady.map(s => TN(s.t)).join(' and ')} (±${Math.round(unsteady[0].sdDb)} dB). Aim for even strokes.`);
     if (!out.length) out.push('Nice and even. Save it as a target and see if you can repeat it exactly.');
     return out;
   }
@@ -2946,9 +2974,9 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   function renderCalib() {
     $('#calib').innerHTML = E.TONES.map(t => {
       const n = S.tones.examples[t].length;
-      return `<button class="cb ${t}" data-cal="${t}"><b>${E.TONE_NAMES[t]}</b><span class="dots">${[0, 1, 2, 3, 4, 5].map(i => `<i class="${i < Math.min(6, n) ? 'on' : ''}"></i>`).join('')}</span><small>${n ? n + ' samples · tap to redo' : 'Tap, then hit 6×'}</small></button>`;
+      return `<button class="cb ${t}" data-cal="${t}"><b>${TN(t)}</b><span class="dots">${[0, 1, 2, 3, 4, 5].map(i => `<i class="${i < Math.min(6, n) ? 'on' : ''}"></i>`).join('')}</span><small>${n ? n + ' samples · tap to redo' : 'Tap, then hit 6×'}</small></button>`;
     }).join('') ;
-    $('#calState').textContent = S.tones.calibrated ? 'Calibrated' + (E.TONES.every(t => S.tones.examples[t].length >= 3) ? '' : ' (' + E.TONES.filter(t => S.tones.examples[t].length >= 3).map(t => E.TONE_NAMES[t]).join(' + ') + ')') : 'Auto (not calibrated)';
+    $('#calState').textContent = S.tones.calibrated ? 'Calibrated' + (E.TONES.every(t => S.tones.examples[t].length >= 3) ? '' : ' (' + E.TONES.filter(t => S.tones.examples[t].length >= 3).map(t => TN(t)).join(' + ') + ')') : 'Auto (not calibrated)';
   }
   $('#calib').addEventListener('click', async e => {
     const b = e.target.closest('[data-cal]'); if (!b) return;
@@ -2958,16 +2986,16 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     try { AU.ac(); await AU.mic(); } catch (err) { $('#calMsg').innerHTML = micBlockedHTML(err) + ' You can also teach tones from a recording:'; addCalFile(); return; }
     const got = [];
     SES = { kind: 'calib', tone, done: () => { renderCalib(); cueDrum($('#drumC'), null); } };
-    b.classList.add('live'); status('Hit ' + E.TONE_NAMES[tone] + ' 6 times', true);
+    b.classList.add('live'); status('Hit ' + TN(tone) + ' 6 times', true);
     const cd = $('#drumC'); resetDrum(cd); cueDrum(cd, tone);
-    $('#calMsg').textContent = `Hit the ${E.TONE_NAMES[tone].toLowerCase()} 6 times, about one per second.`;
+    $('#calMsg').textContent = `Hit ${TN(tone)} 6 times, about one per second, in the circled zone.`;
     AU.onHit = ev => {
       got.push(ev.vec); hitDrum(cd, Object.assign({}, ev, { tone }));
       const dots = b.querySelectorAll('.dots i'); dots.forEach((d, i) => d.classList.toggle('on', i < got.length));
       if (got.length >= 6) {
         S.tones.clear(tone); got.forEach(v => S.tones.examples[tone].push(v)); S.tones.fit(); saveTones();
         const s = SES; SES = null; stopAudioSession(); b.classList.remove('live'); cueDrum(cd, null);
-        renderCalib(); $('#calMsg').textContent = `${E.TONE_NAMES[tone]} learned.` + (S.tones.calibrated ? ' Tap "Test tones" to check.' : ' Teach at least one more tone.');
+        renderCalib(); $('#calMsg').textContent = `${TN(tone)} learned.` + (S.tones.calibrated ? ' Tap "Test tones" to check.' : ' Teach at least one more tone.');
         void s;
       }
     };
@@ -2975,7 +3003,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   function addCalFile() {
     if ($('#calFileRow')) return;
     const row = document.createElement('div'); row.className = 'row'; row.id = 'calFileRow';
-    row.innerHTML = `<label>Tone <select id="calFileTone">${E.TONES.map(t => `<option value="${t}">${E.TONE_NAMES[t]}</option>`).join('')}</select></label><label class="sec file">Recording of only that tone<input type="file" id="calFile" accept="audio/*,video/*"></label>`;
+    row.innerHTML = `<label>Tone <select id="calFileTone">${E.TONES.map(t => `<option value="${t}">${TN(t)}</option>`).join('')}</select></label><label class="sec file">Recording of only that tone<input type="file" id="calFile" accept="audio/*,video/*"></label>`;
     $('#calMsg').after(row);
     $('#calFile').onchange = async e => {
       const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -2983,7 +3011,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
       if (!r || r.hits.length < 3) { $('#calMsg').textContent = 'Need a recording with at least 3 clear hits of that tone.'; return; }
       const hs = r.hits.slice().sort((a, b) => b.levelDb - a.levelDb).slice(0, 12);
       S.tones.clear(tone); hs.forEach(h => S.tones.examples[tone].push(h.vec)); S.tones.fit(); saveTones(); renderCalib();
-      $('#calMsg').textContent = `${E.TONE_NAMES[tone]} learned from ${hs.length} hits in the recording.`;
+      $('#calMsg').textContent = `${TN(tone)} learned from ${hs.length} hits in the recording.`;
     };
   }
   $('#calReset').onclick = () => { S.tones.clear(); saveTones(); renderCalib(); $('#calMsg').textContent = 'Tones reset. The app will guess tones by brightness again.'; };
@@ -3000,7 +3028,7 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
       if (S.tones.calibrated) labelHits([ev]); else labelHits(seen);
       hitDrum($('#drumC'), ev);
       const c = ev.conf != null ? ` (${Math.round(ev.conf * 100)}% sure)` : '';
-      $('#calMsg').innerHTML = `Heard: <b class="t-${ev.tone}">${E.TONE_NAMES[ev.tone]}</b>${c} · cavity ≈${Math.round(ev.lowPeak)} Hz · ${Math.round(ev.levelDb)} dB`;
+      $('#calMsg').innerHTML = `Heard: <b class="t-${ev.tone}">${TN(ev.tone)}</b>${c} · cavity ≈${Math.round(ev.lowPeak)} Hz · ${Math.round(ev.levelDb)} dB`;
     };
   };
   function renderLatency() {
