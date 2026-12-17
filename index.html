@@ -1629,6 +1629,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
   'use strict';
   const LIB = [
     { id: 'tropical', name: 'Continuous tropical groove (2 bars)', level: 3, bpm: 80, speeds: [65, 80, 110], beats: 4, steps: 16, pattern: 'L-x-H-x---L-H-xx' + 'H-x-L-H-xxL-H---', desc: 'Syncopation, double strokes and joining the two bars without adding time.' },
+    { id: 'villancico', name: 'Colombian villancico (simple)', level: 1, bpm: 104, speeds: [85, 104, 120], beats: 4, steps: 16, pattern: 'L---H-x-L---H-x-', desc: 'For the novena carols: TUM on 1 and 3, TA-ti on 2 and 4. Bright and even.' },
+    { id: 'villancico2', name: 'Villancico with a pickup (2 bars)', level: 2, bpm: 104, speeds: [85, 104, 120], beats: 4, steps: 16, pattern: 'L---H-x-L---H-x-' + 'L---H-x-L-L-H-xx', desc: 'One basic bar, then a bar that closes with TUM-TUM and a ti-ti that leads back to 1.' },
     { id: 'pulse', name: 'Steady pulse', level: 1, bpm: 70, beats: 4, steps: 16, pattern: 'L---L---L---L---', desc: 'Warm-up: low cavity on every beat. Lock in with the click.' },
     { id: 'eighths', name: 'Low–high eighths', level: 1, bpm: 80, beats: 4, steps: 16, pattern: 'L-H-L-H-L-H-L-H-', desc: 'Alternate the two cavities in even eighth notes.' },
     { id: 'rock', name: 'Rock beat', level: 1, bpm: 90, beats: 4, steps: 16, pattern: 'L---S---L-L-S---', desc: 'Bass on 1, 3 and the & of 3, slap on the backbeat (2 and 4).' },
@@ -1659,6 +1661,8 @@ textarea{width:100%;font:15px/1.4 ui-monospace,Menlo,monospace}
     paradiddle: ['Paradiddle en tonos', 'El paradiddle (D I D D · I D I I) convertido en grave y agudo.'],
     callresp: ['Pregunta y respuesta (2 compases)', 'El compás 1 pregunta y el 2 responde. En corcheas.'],
     tropical: ['Ritmo tropical continuo', 'Síncopas, golpes dobles y unión de los compases.'],
+    villancico: ['Villancico (sencillo)', 'Para la novena: TUM en el 1 y el 3, TA-ti en el 2 y el 4. Alegre y parejito, para cantar Tutaina o Los peces en el río.'],
+    villancico2: ['Villancico con remate (2 compases)', 'Un compás básico y otro que cierra con TUM-TUM y un ti-ti que te devuelve al 1.'],
     martillo: ['Martillo (simplificado)', 'Toques suaves y luego TA en el 4 y TUM en el «y» del 4.'],
     son: ['Son cubano (martillo clásico)', 'El martillo tradicional del son: TA en el 1, 2 y 3, el TUM abierto en el 4 y toques suaves en cada «y».'],
     son4: ['Son cubano con repique (4 compases)', 'Tres compases de martillo y un repique corto: PA-TA-PA-TA en el 3 y dos TUM para cerrar la frase.'],
